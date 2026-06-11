@@ -1,0 +1,3162 @@
+[
+  {
+    "id": "settlement_defenses",
+    "type": "settlement",
+    "attack": 1,
+    "defense": 50,
+    "order": 0,
+    "category": 0
+  },
+  {
+    "id": "scout",
+    "type": "recon",
+    "attack": 2,
+    "defense": 2,
+    "order": 3,
+    "category": 0,
+    "req": [
+      {
+        "type": "tech",
+        "id": "archery",
+        "value": 1
+      },
+      {
+        "type": "resource",
+        "id": "gold",
+        "value": 400
+      },
+      {
+        "type": "resource",
+        "id": "food",
+        "value": 200
+      }
+    ],
+    "reqAttack": [
+      {
+        "type": "resource",
+        "id": "gold",
+        "value": 200
+      },
+      {
+        "type": "resource",
+        "id": "food",
+        "value": 100
+      }
+    ],
+    "gen": [
+      {
+        "type": "resource",
+        "id": "food",
+        "value": -0.1
+      }
+    ]
+  },
+  {
+    "id": "explorer",
+    "type": "recon",
+    "attack": 5,
+    "defense": 5,
+    "order": 3,
+    "category": 0,
+    "req": [
+      {
+        "type": "tech",
+        "id": "guild",
+        "value": 1
+      },
+      {
+        "type": "resource",
+        "id": "gold",
+        "value": 1000
+      },
+      {
+        "type": "resource",
+        "id": "supplies",
+        "value": 100
+      }
+    ],
+    "reqAttack": [
+      {
+        "type": "resource",
+        "id": "gold",
+        "value": 400
+      },
+      {
+        "type": "resource",
+        "id": "supplies",
+        "value": 20
+      }
+    ],
+    "gen": [
+      {
+        "type": "resource",
+        "id": "food",
+        "value": -0.2
+      }
+    ]
+  },
+  {
+    "id": "familiar",
+    "type": "recon",
+    "attack": 4,
+    "defense": 4,
+    "order": 3,
+    "cap": 5,
+    "category": 0,
+    "req": [
+      {
+        "type": "tech",
+        "id": "zenix_familiar_t",
+        "value": 1
+      },
+      {
+        "type": "resource",
+        "id": "food",
+        "value": 100
+      },
+      {
+        "type": "resource",
+        "id": "mana",
+        "value": 100
+      }
+    ],
+    "reqAttack": [
+      {
+        "type": "resource",
+        "id": "food",
+        "value": 100
+      },
+      {
+        "type": "resource",
+        "id": "mana",
+        "value": 100
+      }
+    ],
+    "gen": [
+      {
+        "type": "resource",
+        "id": "research",
+        "value": 0.4
+      }
+    ]
+  },
+  {
+    "id": "spy",
+    "type": "spy",
+    "attack": 7,
+    "defense": 3,
+    "order": 3,
+    "category": 0,
+    "req": [
+      {
+        "type": "tech",
+        "id": "espionage",
+        "value": 1
+      },
+      {
+        "type": "resource",
+        "id": "gold",
+        "value": 1000
+      }
+    ],
+    "reqAttack": [
+      {
+        "type": "resource",
+        "id": "gold",
+        "value": 100
+      }
+    ],
+    "gen": [
+      {
+        "type": "resource",
+        "id": "food",
+        "value": -0.1
+      }
+    ]
+  },
+  {
+    "id": "archer",
+    "type": "army",
+    "attack": 3,
+    "defense": 2,
+    "order": 3,
+    "category": 1,
+    "req": [
+      {
+        "type": "tech",
+        "id": "archery",
+        "value": 1
+      },
+      {
+        "type": "resource",
+        "id": "gold",
+        "value": 200
+      },
+      {
+        "type": "resource",
+        "id": "wood",
+        "value": 100
+      }
+    ],
+    "reqAttack": [
+      {
+        "type": "resource",
+        "id": "gold",
+        "value": 20
+      },
+      {
+        "type": "resource",
+        "id": "food",
+        "value": 20
+      }
+    ],
+    "gen": [
+      {
+        "type": "resource",
+        "id": "food",
+        "value": -0.2
+      }
+    ]
+  },
+  {
+    "id": "battering_ram",
+    "type": "army",
+    "attack": 14,
+    "defense": 2,
+    "order": 3,
+    "category": 1,
+    "req": [
+      {
+        "type": "tech",
+        "id": "warfare",
+        "value": 1
+      },
+      {
+        "type": "resource",
+        "id": "gold",
+        "value": 800
+      },
+      {
+        "type": "resource",
+        "id": "wood",
+        "value": 1000
+      }
+    ],
+    "reqAttack": [
+      {
+        "type": "resource",
+        "id": "gold",
+        "value": 80
+      },
+      {
+        "type": "resource",
+        "id": "food",
+        "value": 50
+      }
+    ],
+    "gen": [
+      {
+        "type": "resource",
+        "id": "gold",
+        "value": -4
+      }
+    ]
+  },
+  {
+    "id": "crossbowman",
+    "type": "army",
+    "attack": 11,
+    "defense": 6,
+    "order": 3,
+    "category": 1,
+    "req": [
+      {
+        "type": "tech",
+        "id": "crossbow",
+        "value": 1
+      },
+      {
+        "type": "resource",
+        "id": "gold",
+        "value": 1000
+      },
+      {
+        "type": "resource",
+        "id": "wood",
+        "value": 400
+      },
+      {
+        "type": "resource",
+        "id": "supplies",
+        "value": 50
+      }
+    ],
+    "reqAttack": [
+      {
+        "type": "resource",
+        "id": "gold",
+        "value": 40
+      },
+      {
+        "type": "resource",
+        "id": "food",
+        "value": 40
+      }
+    ],
+    "gen": [
+      {
+        "type": "resource",
+        "id": "food",
+        "value": -0.5
+      }
+    ]
+  },
+  {
+    "id": "trebuchet",
+    "type": "army",
+    "attack": 28,
+    "defense": 3,
+    "order": 3,
+    "category": 1,
+    "req": [
+      {
+        "type": "tech",
+        "id": "siege_techniques",
+        "value": 1
+      },
+      {
+        "type": "resource",
+        "id": "gold",
+        "value": 1200
+      },
+      {
+        "type": "resource",
+        "id": "wood",
+        "value": 2000
+      }
+    ],
+    "reqAttack": [
+      {
+        "type": "resource",
+        "id": "gold",
+        "value": 100
+      },
+      {
+        "type": "resource",
+        "id": "food",
+        "value": 100
+      }
+    ],
+    "gen": [
+      {
+        "type": "resource",
+        "id": "gold",
+        "value": -5
+      }
+    ]
+  },
+  {
+    "id": "white_company",
+    "type": "army",
+    "attack": 18,
+    "defense": 11,
+    "order": 3,
+    "category": 1,
+    "req": [
+      {
+        "type": "tech",
+        "id": "white_t_company",
+        "value": 1
+      },
+      {
+        "type": "resource",
+        "id": "gold",
+        "value": 2500
+      }
+    ],
+    "reqAttack": [
+      {
+        "type": "resource",
+        "id": "gold",
+        "value": 75
+      }
+    ],
+    "gen": [
+      {
+        "type": "resource",
+        "id": "gold",
+        "value": -5
+      }
+    ]
+  },
+  {
+    "id": "strategist",
+    "type": "army",
+    "attack": 72,
+    "defense": 12,
+    "order": 3,
+    "cap": 1,
+    "category": 1,
+    "req": [
+      {
+        "type": "prayer",
+        "id": "zenix_aid",
+        "value": 1
+      },
+      {
+        "type": "resource",
+        "id": "gold",
+        "value": 7500
+      },
+      {
+        "type": "resource",
+        "id": "crystal",
+        "value": 400
+      }
+    ],
+    "reqAttack": [
+      {
+        "type": "resource",
+        "id": "gold",
+        "value": 1000
+      },
+      {
+        "type": "resource",
+        "id": "crystal",
+        "value": 300
+      }
+    ],
+    "gen": [
+      {
+        "type": "resource",
+        "id": "mana",
+        "value": 3
+      },
+      {
+        "type": "resource",
+        "id": "food",
+        "value": -1
+      },
+      {
+        "type": "resource",
+        "id": "gold",
+        "value": -6
+      }
+    ]
+  },
+  {
+    "id": "arquebusier",
+    "type": "army",
+    "attack": 16,
+    "defense": 7,
+    "order": 3,
+    "category": 1,
+    "req": [
+      {
+        "type": "tech",
+        "id": "gunpowder",
+        "value": 1
+      },
+      {
+        "type": "resource",
+        "id": "gold",
+        "value": 1500
+      },
+      {
+        "type": "resource",
+        "id": "saltpetre",
+        "value": 100
+      }
+    ],
+    "reqAttack": [
+      {
+        "type": "resource",
+        "id": "gold",
+        "value": 80
+      },
+      {
+        "type": "resource",
+        "id": "food",
+        "value": 40
+      }
+    ],
+    "gen": [
+      {
+        "type": "resource",
+        "id": "food",
+        "value": -0.9
+      }
+    ]
+  },
+  {
+    "id": "bombard",
+    "type": "army",
+    "attack": 42,
+    "defense": 4,
+    "order": 3,
+    "category": 1,
+    "req": [
+      {
+        "type": "tech",
+        "id": "military_science",
+        "value": 1
+      },
+      {
+        "type": "resource",
+        "id": "gold",
+        "value": 2000
+      },
+      {
+        "type": "resource",
+        "id": "steel",
+        "value": 200
+      },
+      {
+        "type": "resource",
+        "id": "saltpetre",
+        "value": 200
+      }
+    ],
+    "reqAttack": [
+      {
+        "type": "resource",
+        "id": "gold",
+        "value": 200
+      }
+    ],
+    "gen": [
+      {
+        "type": "resource",
+        "id": "gold",
+        "value": -7
+      }
+    ]
+  },
+  {
+    "id": "cannon",
+    "type": "army",
+    "attack": 88,
+    "defense": 8,
+    "order": 3,
+    "category": 1,
+    "req": [
+      {
+        "type": "tech",
+        "id": "field_artillery",
+        "value": 1
+      },
+      {
+        "type": "resource",
+        "id": "gold",
+        "value": 5000
+      },
+      {
+        "type": "resource",
+        "id": "saltpetre",
+        "value": 1000
+      },
+      {
+        "type": "resource",
+        "id": "steel",
+        "value": 500
+      }
+    ],
+    "reqAttack": [
+      {
+        "type": "resource",
+        "id": "gold",
+        "value": 500
+      }
+    ],
+    "gen": [
+      {
+        "type": "resource",
+        "id": "gold",
+        "value": -15
+      }
+    ]
+  },
+  {
+    "id": "artillery",
+    "type": "army",
+    "attack": 160,
+    "defense": 15,
+    "order": 3,
+    "category": 1,
+    "req": [
+      {
+        "type": "tech",
+        "id": "metal_alloys",
+        "value": 1
+      },
+      {
+        "type": "resource",
+        "id": "gold",
+        "value": 15000
+      },
+      {
+        "type": "resource",
+        "id": "saltpetre",
+        "value": 5000
+      },
+      {
+        "type": "resource",
+        "id": "steel",
+        "value": 5000
+      },
+      {
+        "type": "resource",
+        "id": "natronite",
+        "value": 2500
+      }
+    ],
+    "reqAttack": [
+      {
+        "type": "resource",
+        "id": "gold",
+        "value": 1000
+      },
+      {
+        "type": "resource",
+        "id": "natronite",
+        "value": 200
+      }
+    ],
+    "gen": [
+      {
+        "type": "resource",
+        "id": "gold",
+        "value": -25
+      }
+    ]
+  },
+  {
+    "id": "ranger",
+    "type": "army",
+    "attack": 22,
+    "defense": 15,
+    "order": 3,
+    "cap": 50,
+    "category": 1,
+    "req": [
+      {
+        "type": "tech",
+        "id": "guerrilla_warfare",
+        "value": 1
+      },
+      {
+        "type": "resource",
+        "id": "food",
+        "value": 1000
+      },
+      {
+        "type": "resource",
+        "id": "supplies",
+        "value": 500
+      }
+    ],
+    "reqAttack": [
+      {
+        "type": "resource",
+        "id": "gold",
+        "value": 100
+      },
+      {
+        "type": "resource",
+        "id": "food",
+        "value": 50
+      }
+    ],
+    "gen": [
+      {
+        "type": "resource",
+        "id": "food",
+        "value": 1.2
+      }
+    ]
+  },
+  {
+    "id": "elf_warrior",
+    "type": "army",
+    "attack": 62,
+    "defense": 55,
+    "order": 3,
+    "cap": 25,
+    "category": 1,
+    "req": [
+      {
+        "type": "tech",
+        "id": "elf_warriors",
+        "value": 1
+      },
+      {
+        "type": "resource",
+        "id": "supplies",
+        "value": 2000
+      },
+      {
+        "type": "resource",
+        "id": "crystal",
+        "value": 2000
+      }
+    ],
+    "reqAttack": [
+      {
+        "type": "resource",
+        "id": "supplies",
+        "value": 250
+      },
+      {
+        "type": "resource",
+        "id": "crystal",
+        "value": 150
+      }
+    ],
+    "gen": [
+      {
+        "type": "resource",
+        "id": "food",
+        "value": -2.5
+      }
+    ]
+  },
+  {
+    "id": "marksman",
+    "type": "army",
+    "attack": 35,
+    "defense": 15,
+    "order": 3,
+    "category": 1,
+    "req": [
+      {
+        "type": "tech",
+        "id": "trenches",
+        "value": 1
+      },
+      {
+        "type": "resource",
+        "id": "gold",
+        "value": 3500
+      },
+      {
+        "type": "resource",
+        "id": "saltpetre",
+        "value": 500
+      },
+      {
+        "type": "resource",
+        "id": "supplies",
+        "value": 500
+      }
+    ],
+    "reqAttack": [
+      {
+        "type": "resource",
+        "id": "gold",
+        "value": 125
+      },
+      {
+        "type": "resource",
+        "id": "food",
+        "value": 75
+      },
+      {
+        "type": "resource",
+        "id": "supplies",
+        "value": 25
+      }
+    ],
+    "gen": [
+      {
+        "type": "resource",
+        "id": "food",
+        "value": -1.5
+      }
+    ]
+  },
+  {
+    "id": "spearman",
+    "type": "army",
+    "attack": 2,
+    "defense": 7,
+    "order": 1,
+    "category": 3,
+    "req": [
+      {
+        "type": "tech",
+        "id": "bronze_working",
+        "value": 1
+      },
+      {
+        "type": "resource",
+        "id": "gold",
+        "value": 200
+      },
+      {
+        "type": "resource",
+        "id": "wood",
+        "value": 150
+      },
+      {
+        "type": "resource",
+        "id": "copper",
+        "value": 50
+      }
+    ],
+    "reqAttack": [
+      {
+        "type": "resource",
+        "id": "gold",
+        "value": 30
+      },
+      {
+        "type": "resource",
+        "id": "food",
+        "value": 25
+      }
+    ],
+    "gen": [
+      {
+        "type": "resource",
+        "id": "food",
+        "value": -0.2
+      }
+    ]
+  },
+  {
+    "id": "warrior_monk",
+    "type": "army",
+    "attack": 3,
+    "defense": 13,
+    "order": 1,
+    "category": 3,
+    "req": [
+      {
+        "type": "prayer",
+        "id": "prayer_for_the_ancient_monk",
+        "value": 1
+      },
+      {
+        "type": "resource",
+        "id": "faith",
+        "value": 800
+      },
+      {
+        "type": "resource",
+        "id": "mana",
+        "value": 400
+      }
+    ],
+    "reqAttack": [
+      {
+        "type": "resource",
+        "id": "food",
+        "value": 10
+      }
+    ],
+    "gen": [
+      {
+        "type": "resource",
+        "id": "food",
+        "value": -0.4
+      }
+    ]
+  },
+  {
+    "id": "shieldbearer",
+    "type": "army",
+    "attack": 5,
+    "defense": 23,
+    "order": 1,
+    "category": 3,
+    "req": [
+      {
+        "type": "tech",
+        "id": "bronze_working",
+        "value": 1
+      },
+      {
+        "type": "legacy",
+        "id": "shieldbearer",
+        "value": 1
+      },
+      {
+        "type": "resource",
+        "id": "gold",
+        "value": 350
+      },
+      {
+        "type": "resource",
+        "id": "wood",
+        "value": 350
+      }
+    ],
+    "reqAttack": [
+      {
+        "type": "resource",
+        "id": "gold",
+        "value": 30
+      },
+      {
+        "type": "resource",
+        "id": "food",
+        "value": 30
+      }
+    ],
+    "gen": [
+      {
+        "type": "resource",
+        "id": "food",
+        "value": -0.4
+      }
+    ]
+  },
+  {
+    "id": "priest",
+    "type": "army",
+    "attack": 1,
+    "defense": 36,
+    "order": 2,
+    "category": 3,
+    "req": [
+      {
+        "type": "tech",
+        "id": "religion",
+        "value": 1
+      },
+      {
+        "type": "legacy",
+        "id": "priest",
+        "value": 1
+      },
+      {
+        "type": "resource",
+        "id": "food",
+        "value": 800
+      },
+      {
+        "type": "resource",
+        "id": "faith",
+        "value": 800
+      }
+    ],
+    "reqAttack": [
+      {
+        "type": "resource",
+        "id": "food",
+        "value": 80
+      }
+    ],
+    "gen": [
+      {
+        "type": "resource",
+        "id": "food",
+        "value": -1
+      },
+      {
+        "type": "resource",
+        "id": "gold",
+        "value": -1
+      }
+    ]
+  },
+  {
+    "id": "sacred_golem",
+    "type": "army",
+    "attack": 8,
+    "defense": 22,
+    "order": 1,
+    "category": 3,
+    "req": [
+      {
+        "type": "prayer",
+        "id": "create_sacred_golem",
+        "value": 1
+      },
+      {
+        "type": "resource",
+        "id": "stone",
+        "value": 2000
+      },
+      {
+        "type": "resource",
+        "id": "faith",
+        "value": 1000
+      },
+      {
+        "type": "resource",
+        "id": "mana",
+        "value": 800
+      }
+    ],
+    "reqAttack": [
+      {
+        "type": "resource",
+        "id": "mana",
+        "value": 100
+      }
+    ],
+    "gen": [
+      {
+        "type": "resource",
+        "id": "mana",
+        "value": -1
+      }
+    ]
+  },
+  {
+    "id": "cleric",
+    "type": "army",
+    "attack": 8,
+    "defense": 24,
+    "order": 2,
+    "category": 3,
+    "req": [
+      {
+        "type": "tech",
+        "id": "order_of_clerics",
+        "value": 1
+      },
+      {
+        "type": "resource",
+        "id": "faith",
+        "value": 1800
+      },
+      {
+        "type": "resource",
+        "id": "crystal",
+        "value": 200
+      }
+    ],
+    "reqAttack": [
+      {
+        "type": "resource",
+        "id": "food",
+        "value": 60
+      }
+    ],
+    "gen": [
+      {
+        "type": "resource",
+        "id": "food",
+        "value": -1
+      }
+    ]
+  },
+  {
+    "id": "juggernaut",
+    "type": "army",
+    "attack": 15,
+    "defense": 50,
+    "order": 1,
+    "category": 3,
+    "req": [
+      {
+        "type": "tech",
+        "id": "bronze_working",
+        "value": 1
+      },
+      {
+        "type": "legacy",
+        "id": "juggernaut",
+        "value": 1
+      },
+      {
+        "type": "resource",
+        "id": "food",
+        "value": 600
+      },
+      {
+        "type": "resource",
+        "id": "cow",
+        "value": 600
+      },
+      {
+        "type": "resource",
+        "id": "mana",
+        "value": 400
+      }
+    ],
+    "reqAttack": [
+      {
+        "type": "resource",
+        "id": "food",
+        "value": 150
+      },
+      {
+        "type": "resource",
+        "id": "mana",
+        "value": 150
+      }
+    ],
+    "gen": [
+      {
+        "type": "resource",
+        "id": "food",
+        "value": -2
+      },
+      {
+        "type": "resource",
+        "id": "mana",
+        "value": -1
+      }
+    ]
+  },
+  {
+    "id": "paladin",
+    "type": "army",
+    "attack": 28,
+    "defense": 56,
+    "order": 1,
+    "category": 3,
+    "req": [
+      {
+        "type": "prayer",
+        "id": "warrior_gods",
+        "value": 1
+      },
+      {
+        "type": "resource",
+        "id": "faith",
+        "value": 2500
+      },
+      {
+        "type": "resource",
+        "id": "steel",
+        "value": 500
+      }
+    ],
+    "reqAttack": [
+      {
+        "type": "resource",
+        "id": "faith",
+        "value": 200
+      },
+      {
+        "type": "resource",
+        "id": "food",
+        "value": 100
+      }
+    ],
+    "gen": [
+      {
+        "type": "resource",
+        "id": "crystal",
+        "value": 0.1
+      },
+      {
+        "type": "resource",
+        "id": "food",
+        "value": -1.5
+      }
+    ]
+  },
+  {
+    "id": "behemoth",
+    "type": "army",
+    "attack": 24,
+    "defense": 98,
+    "order": 1,
+    "cap": 20,
+    "category": 3,
+    "req": [
+      {
+        "type": "tech",
+        "id": "steel_flesh",
+        "value": 1
+      },
+      {
+        "type": "resource",
+        "id": "steel",
+        "value": 3000
+      },
+      {
+        "type": "resource",
+        "id": "saltpetre",
+        "value": 1500
+      },
+      {
+        "type": "resource",
+        "id": "natronite",
+        "value": 1000
+      }
+    ],
+    "reqAttack": [
+      {
+        "type": "resource",
+        "id": "saltpetre",
+        "value": 100
+      },
+      {
+        "type": "resource",
+        "id": "natronite",
+        "value": 100
+      }
+    ],
+    "gen": [
+      {
+        "type": "resource",
+        "id": "food",
+        "value": -3
+      }
+    ]
+  },
+  {
+    "id": "ancient_balor",
+    "type": "army",
+    "attack": 150,
+    "defense": 750,
+    "order": 1,
+    "cap": 1,
+    "category": 3,
+    "req": [
+      {
+        "type": "tech",
+        "id": "ancient_balor_t",
+        "value": 1
+      },
+      {
+        "type": "resource",
+        "id": "food",
+        "value": 10000
+      },
+      {
+        "type": "resource",
+        "id": "mana",
+        "value": 10000
+      }
+    ],
+    "reqAttack": [
+      {
+        "type": "resource",
+        "id": "food",
+        "value": 1000
+      },
+      {
+        "type": "resource",
+        "id": "mana",
+        "value": 1000
+      }
+    ],
+    "gen": [
+      {
+        "type": "resource",
+        "id": "iron",
+        "value": 5
+      },
+      {
+        "type": "resource",
+        "id": "steel",
+        "value": 2
+      },
+      {
+        "type": "resource",
+        "id": "food",
+        "value": -30
+      },
+      {
+        "type": "resource",
+        "id": "mana",
+        "value": -30
+      }
+    ]
+  },
+  {
+    "id": "warrior",
+    "type": "army",
+    "attack": 8,
+    "defense": 8,
+    "order": 2,
+    "category": 2,
+    "req": [
+      {
+        "type": "tech",
+        "id": "bronze_working",
+        "value": 1
+      },
+      {
+        "type": "resource",
+        "id": "gold",
+        "value": 400
+      },
+      {
+        "type": "resource",
+        "id": "copper",
+        "value": 200
+      }
+    ],
+    "reqAttack": [
+      {
+        "type": "resource",
+        "id": "gold",
+        "value": 40
+      },
+      {
+        "type": "resource",
+        "id": "food",
+        "value": 40
+      }
+    ],
+    "gen": [
+      {
+        "type": "resource",
+        "id": "food",
+        "value": -0.4
+      }
+    ]
+  },
+  {
+    "id": "mercenary_veteran",
+    "type": "army",
+    "attack": 12,
+    "defense": 8,
+    "order": 1,
+    "category": 2,
+    "req": [
+      {
+        "type": "tech",
+        "id": "mercenary_bands",
+        "value": 1
+      },
+      {
+        "type": "resource",
+        "id": "gold",
+        "value": 2500
+      }
+    ],
+    "reqAttack": [
+      {
+        "type": "resource",
+        "id": "gold",
+        "value": 150
+      }
+    ],
+    "gen": [
+      {
+        "type": "resource",
+        "id": "gold",
+        "value": -5
+      }
+    ]
+  },
+  {
+    "id": "heavy_warrior",
+    "type": "army",
+    "attack": 12,
+    "defense": 12,
+    "order": 2,
+    "category": 2,
+    "req": [
+      {
+        "type": "tech",
+        "id": "iron_working",
+        "value": 1
+      },
+      {
+        "type": "resource",
+        "id": "gold",
+        "value": 800
+      },
+      {
+        "type": "resource",
+        "id": "iron",
+        "value": 300
+      }
+    ],
+    "reqAttack": [
+      {
+        "type": "resource",
+        "id": "gold",
+        "value": 70
+      },
+      {
+        "type": "resource",
+        "id": "food",
+        "value": 70
+      }
+    ],
+    "gen": [
+      {
+        "type": "resource",
+        "id": "food",
+        "value": -0.6
+      }
+    ]
+  },
+  {
+    "id": "canava_guard",
+    "type": "army",
+    "attack": 15,
+    "defense": 15,
+    "order": 2,
+    "category": 2,
+    "req": [
+      {
+        "type": "tech",
+        "id": "canava_mercenary",
+        "value": 1
+      },
+      {
+        "type": "resource",
+        "id": "gold",
+        "value": 2000
+      }
+    ],
+    "reqAttack": [
+      {
+        "type": "resource",
+        "id": "gold",
+        "value": 50
+      }
+    ],
+    "gen": [
+      {
+        "type": "resource",
+        "id": "gold",
+        "value": -5
+      }
+    ]
+  },
+  {
+    "id": "man_at_arms",
+    "type": "army",
+    "attack": 18,
+    "defense": 14,
+    "order": 2,
+    "category": 2,
+    "req": [
+      {
+        "type": "tech",
+        "id": "plate_armor",
+        "value": 1
+      },
+      {
+        "type": "resource",
+        "id": "gold",
+        "value": 1500
+      },
+      {
+        "type": "resource",
+        "id": "steel",
+        "value": 250
+      }
+    ],
+    "reqAttack": [
+      {
+        "type": "resource",
+        "id": "gold",
+        "value": 120
+      },
+      {
+        "type": "resource",
+        "id": "food",
+        "value": 80
+      }
+    ],
+    "gen": [
+      {
+        "type": "resource",
+        "id": "food",
+        "value": -0.8
+      }
+    ]
+  },
+  {
+    "id": "line_infantry",
+    "type": "army",
+    "attack": 34,
+    "defense": 22,
+    "order": 2,
+    "category": 2,
+    "req": [
+      {
+        "type": "tech",
+        "id": "flintlock_musket",
+        "value": 1
+      },
+      {
+        "type": "resource",
+        "id": "gold",
+        "value": 2500
+      },
+      {
+        "type": "resource",
+        "id": "saltpetre",
+        "value": 500
+      },
+      {
+        "type": "resource",
+        "id": "supplies",
+        "value": 250
+      }
+    ],
+    "reqAttack": [
+      {
+        "type": "resource",
+        "id": "gold",
+        "value": 250
+      },
+      {
+        "type": "resource",
+        "id": "food",
+        "value": 120
+      }
+    ],
+    "gen": [
+      {
+        "type": "resource",
+        "id": "food",
+        "value": -1.4
+      }
+    ]
+  },
+  {
+    "id": "jager",
+    "type": "army",
+    "attack": 82,
+    "defense": 18,
+    "order": 2,
+    "cap": 100,
+    "category": 2,
+    "req": [
+      {
+        "type": "tech",
+        "id": "dimensional_device",
+        "value": 1
+      },
+      {
+        "type": "resource",
+        "id": "gold",
+        "value": 2000
+      },
+      {
+        "type": "resource",
+        "id": "saltpetre",
+        "value": 1000
+      },
+      {
+        "type": "resource",
+        "id": "natronite",
+        "value": 500
+      }
+    ],
+    "reqAttack": [
+      {
+        "type": "resource",
+        "id": "gold",
+        "value": 200
+      },
+      {
+        "type": "resource",
+        "id": "natronite",
+        "value": 100
+      }
+    ],
+    "gen": [
+      {
+        "type": "resource",
+        "id": "food",
+        "value": -1.2
+      }
+    ]
+  },
+  {
+    "id": "colonial_militia",
+    "type": "army",
+    "attack": 7,
+    "defense": 8,
+    "order": 1,
+    "category": 2,
+    "req": [
+      {
+        "type": "tech",
+        "id": "new_world_militia",
+        "value": 1
+      },
+      {
+        "type": "resource",
+        "id": "gold",
+        "value": 100
+      },
+      {
+        "type": "resource",
+        "id": "saltpetre",
+        "value": 10
+      }
+    ],
+    "reqAttack": [
+      {
+        "type": "resource",
+        "id": "gold",
+        "value": 15
+      },
+      {
+        "type": "resource",
+        "id": "food",
+        "value": 5
+      }
+    ],
+    "gen": [
+      {
+        "type": "resource",
+        "id": "food",
+        "value": -0.1
+      }
+    ]
+  },
+  {
+    "id": "battle_angel",
+    "type": "army",
+    "attack": 38,
+    "defense": 36,
+    "order": 2,
+    "category": 2,
+    "req": [
+      {
+        "type": "tech",
+        "id": "holy_fury",
+        "value": 1
+      },
+      {
+        "type": "resource",
+        "id": "faith",
+        "value": 2000
+      },
+      {
+        "type": "resource",
+        "id": "mana",
+        "value": 600
+      }
+    ],
+    "reqAttack": [
+      {
+        "type": "resource",
+        "id": "faith",
+        "value": 100
+      },
+      {
+        "type": "resource",
+        "id": "mana",
+        "value": 100
+      }
+    ],
+    "gen": [
+      {
+        "type": "resource",
+        "id": "mana",
+        "value": -1
+      }
+    ]
+  },
+  {
+    "id": "commander",
+    "type": "army",
+    "attack": 30,
+    "defense": 26,
+    "order": 3,
+    "cap": 1,
+    "category": 2,
+    "req": [
+      {
+        "type": "tech",
+        "id": "warfare",
+        "value": 1
+      },
+      {
+        "type": "resource",
+        "id": "gold",
+        "value": 2500
+      }
+    ],
+    "reqAttack": [
+      {
+        "type": "resource",
+        "id": "gold",
+        "value": 200
+      },
+      {
+        "type": "resource",
+        "id": "food",
+        "value": 120
+      }
+    ],
+    "gen": [
+      {
+        "type": "resource",
+        "id": "food",
+        "value": -2
+      },
+      {
+        "type": "resource",
+        "id": "gold",
+        "value": -10
+      }
+    ]
+  },
+  {
+    "id": "tamed_djinn",
+    "type": "army",
+    "attack": 40,
+    "defense": 40,
+    "order": 2,
+    "cap": 1,
+    "category": 2,
+    "req": [
+      {
+        "type": "prayer",
+        "id": "desire_war",
+        "value": 1
+      },
+      {
+        "type": "resource",
+        "id": "mana",
+        "value": 1000
+      }
+    ],
+    "reqAttack": [
+      {
+        "type": "resource",
+        "id": "mana",
+        "value": 100
+      }
+    ],
+    "gen": [
+      {
+        "type": "resource",
+        "id": "mana",
+        "value": -5
+      }
+    ]
+  },
+  {
+    "id": "general",
+    "type": "army",
+    "attack": 60,
+    "defense": 100,
+    "order": 3,
+    "cap": 1,
+    "category": 2,
+    "req": [
+      {
+        "type": "building",
+        "id": "officer_training_ground",
+        "value": 1
+      },
+      {
+        "type": "resource",
+        "id": "gold",
+        "value": 15000
+      }
+    ],
+    "reqAttack": [
+      {
+        "type": "resource",
+        "id": "gold",
+        "value": 1000
+      },
+      {
+        "type": "resource",
+        "id": "food",
+        "value": 500
+      }
+    ],
+    "gen": [
+      {
+        "type": "resource",
+        "id": "food",
+        "value": -10
+      },
+      {
+        "type": "resource",
+        "id": "gold",
+        "value": -30
+      }
+    ]
+  },
+  {
+    "id": "seraphim",
+    "type": "army",
+    "attack": 450,
+    "defense": 400,
+    "order": 2,
+    "cap": 1,
+    "category": 2,
+    "req": [
+      {
+        "type": "tech",
+        "id": "seraphim_t",
+        "value": 1
+      },
+      {
+        "type": "resource",
+        "id": "faith",
+        "value": 10000
+      },
+      {
+        "type": "resource",
+        "id": "mana",
+        "value": 5000
+      },
+      {
+        "type": "resource",
+        "id": "crystal",
+        "value": 2000
+      }
+    ],
+    "reqAttack": [
+      {
+        "type": "resource",
+        "id": "faith",
+        "value": 1500
+      },
+      {
+        "type": "resource",
+        "id": "mana",
+        "value": 1500
+      }
+    ],
+    "gen": [
+      {
+        "type": "resource",
+        "id": "research",
+        "value": 15
+      },
+      {
+        "type": "resource",
+        "id": "crystal",
+        "value": 1.5
+      },
+      {
+        "type": "resource",
+        "id": "mana",
+        "value": -20
+      }
+    ]
+  },
+  {
+    "id": "nikharul_soulstealer",
+    "type": "army",
+    "attack": 1200,
+    "defense": 150,
+    "order": 2,
+    "cap": 1,
+    "category": 2,
+    "req": [
+      {
+        "type": "prayer",
+        "id": "summon_nikharul",
+        "value": 1
+      },
+      {
+        "type": "resource",
+        "id": "mana",
+        "value": 12500
+      }
+    ],
+    "reqAttack": [
+      {
+        "type": "resource",
+        "id": "mana",
+        "value": 6000
+      }
+    ],
+    "gen": [
+      {
+        "type": "resource",
+        "id": "mana",
+        "value": -100
+      }
+    ]
+  },
+  {
+    "id": "light_cavarly",
+    "type": "army",
+    "attack": 10,
+    "defense": 4,
+    "order": 2,
+    "category": 4,
+    "req": [
+      {
+        "type": "tech",
+        "id": "breeding",
+        "value": 1
+      },
+      {
+        "type": "resource",
+        "id": "gold",
+        "value": 400
+      },
+      {
+        "type": "resource",
+        "id": "food",
+        "value": 300
+      },
+      {
+        "type": "resource",
+        "id": "horse",
+        "value": 25
+      }
+    ],
+    "reqAttack": [
+      {
+        "type": "resource",
+        "id": "gold",
+        "value": 60
+      },
+      {
+        "type": "resource",
+        "id": "food",
+        "value": 40
+      }
+    ],
+    "gen": [
+      {
+        "type": "resource",
+        "id": "food",
+        "value": -0.5
+      }
+    ]
+  },
+  {
+    "id": "knight",
+    "type": "army",
+    "attack": 26,
+    "defense": 22,
+    "order": 2,
+    "category": 4,
+    "req": [
+      {
+        "type": "tech",
+        "id": "knighthood",
+        "value": 1
+      },
+      {
+        "type": "resource",
+        "id": "gold",
+        "value": 3000
+      },
+      {
+        "type": "resource",
+        "id": "steel",
+        "value": 250
+      },
+      {
+        "type": "resource",
+        "id": "horse",
+        "value": 50
+      }
+    ],
+    "reqAttack": [
+      {
+        "type": "resource",
+        "id": "gold",
+        "value": 120
+      },
+      {
+        "type": "resource",
+        "id": "food",
+        "value": 100
+      }
+    ],
+    "gen": [
+      {
+        "type": "resource",
+        "id": "food",
+        "value": -1.2
+      }
+    ]
+  },
+  {
+    "id": "cataphract",
+    "type": "army",
+    "attack": 18,
+    "defense": 48,
+    "order": 2,
+    "category": 4,
+    "req": [
+      {
+        "type": "tech",
+        "id": "persuade_nobility",
+        "value": 1
+      },
+      {
+        "type": "resource",
+        "id": "gold",
+        "value": 2000
+      },
+      {
+        "type": "resource",
+        "id": "steel",
+        "value": 500
+      },
+      {
+        "type": "resource",
+        "id": "horse",
+        "value": 75
+      }
+    ],
+    "reqAttack": [
+      {
+        "type": "resource",
+        "id": "gold",
+        "value": 150
+      },
+      {
+        "type": "resource",
+        "id": "supplies",
+        "value": 50
+      }
+    ],
+    "gen": [
+      {
+        "type": "resource",
+        "id": "food",
+        "value": -0.8
+      },
+      {
+        "type": "resource",
+        "id": "gold",
+        "value": -0.8
+      }
+    ]
+  },
+  {
+    "id": "cuirassier",
+    "type": "army",
+    "attack": 36,
+    "defense": 28,
+    "order": 2,
+    "category": 4,
+    "req": [
+      {
+        "type": "tech",
+        "id": "cuirassiers",
+        "value": 1
+      },
+      {
+        "type": "resource",
+        "id": "gold",
+        "value": 5000
+      },
+      {
+        "type": "resource",
+        "id": "steel",
+        "value": 500
+      },
+      {
+        "type": "resource",
+        "id": "horse",
+        "value": 200
+      },
+      {
+        "type": "resource",
+        "id": "saltpetre",
+        "value": 200
+      }
+    ],
+    "reqAttack": [
+      {
+        "type": "resource",
+        "id": "gold",
+        "value": 200
+      },
+      {
+        "type": "resource",
+        "id": "food",
+        "value": 200
+      }
+    ],
+    "gen": [
+      {
+        "type": "resource",
+        "id": "food",
+        "value": -2
+      }
+    ]
+  },
+  {
+    "id": "cpt_galliard",
+    "type": "army",
+    "attack": 80,
+    "defense": 65,
+    "order": 2,
+    "cap": 1,
+    "category": 4,
+    "req": [
+      {
+        "type": "tech",
+        "id": "cpt_galliard_t",
+        "value": 1
+      },
+      {
+        "type": "resource",
+        "id": "gold",
+        "value": 10000
+      },
+      {
+        "type": "resource",
+        "id": "horse",
+        "value": 3000
+      }
+    ],
+    "reqAttack": [
+      {
+        "type": "resource",
+        "id": "gold",
+        "value": 1000
+      },
+      {
+        "type": "resource",
+        "id": "supplies",
+        "value": 1000
+      }
+    ],
+    "gen": [
+      {
+        "type": "resource",
+        "id": "gold",
+        "value": 30
+      }
+    ]
+  },
+  {
+    "id": "ancient_giant",
+    "type": "enemy",
+    "attack": 250,
+    "defense": 16000,
+    "order": 3,
+    "cap": 1,
+    "category": 3
+  },
+  {
+    "id": "archdemon",
+    "type": "enemy",
+    "attack": 90,
+    "defense": 52,
+    "order": 3,
+    "category": 2
+  },
+  {
+    "id": "archlich",
+    "type": "enemy",
+    "attack": 120,
+    "defense": 90,
+    "order": 3,
+    "cap": 1,
+    "category": 1
+  },
+  {
+    "id": "aqrabuamelu",
+    "type": "enemy",
+    "attack": 46,
+    "defense": 63,
+    "order": 1,
+    "category": 2
+  },
+  {
+    "id": "balor",
+    "type": "enemy",
+    "attack": 195,
+    "defense": 150,
+    "order": 1,
+    "category": 2
+  },
+  {
+    "id": "bugbear",
+    "type": "enemy",
+    "attack": 7,
+    "defense": 16,
+    "order": 1,
+    "category": 3
+  },
+  {
+    "id": "bugbear_chieftain",
+    "type": "enemy",
+    "attack": 44,
+    "defense": 32,
+    "order": 2,
+    "cap": 1,
+    "category": 2
+  },
+  {
+    "id": "bulette",
+    "type": "enemy",
+    "attack": 140,
+    "defense": 110,
+    "order": 1,
+    "category": 4
+  },
+  {
+    "id": "basilisk",
+    "type": "enemy",
+    "attack": 35,
+    "defense": 16,
+    "order": 1,
+    "category": 1
+  },
+  {
+    "id": "black_mage",
+    "type": "enemy",
+    "attack": 52,
+    "defense": 22,
+    "order": 3,
+    "cap": 1,
+    "category": 1
+  },
+  {
+    "id": "cavarly_archer",
+    "type": "enemy",
+    "attack": 18,
+    "defense": 10,
+    "order": 3,
+    "category": 4
+  },
+  {
+    "id": "charmed_dweller",
+    "type": "enemy",
+    "attack": 4,
+    "defense": 4,
+    "order": 1,
+    "category": 2
+  },
+  {
+    "id": "cyclop",
+    "type": "enemy",
+    "attack": 25,
+    "defense": 76,
+    "order": 1,
+    "category": 2
+  },
+  {
+    "id": "cult_master",
+    "type": "enemy",
+    "attack": 80,
+    "defense": 55,
+    "order": 3,
+    "cap": 1,
+    "category": 1
+  },
+  {
+    "id": "daimyo",
+    "type": "enemy",
+    "attack": 90,
+    "defense": 90,
+    "order": 3,
+    "cap": 1,
+    "category": 1
+  },
+  {
+    "id": "demoness",
+    "type": "enemy",
+    "attack": 50,
+    "defense": 80,
+    "order": 3,
+    "cap": 1,
+    "category": 1
+  },
+  {
+    "id": "demonic_musketeer",
+    "type": "enemy",
+    "attack": 20,
+    "defense": 20,
+    "order": 2,
+    "category": 2
+  },
+  {
+    "id": "dirty_rat",
+    "type": "enemy",
+    "attack": 1,
+    "defense": 1,
+    "order": 1,
+    "category": 4
+  },
+  {
+    "id": "draconic_warrior",
+    "type": "enemy",
+    "attack": 8,
+    "defense": 14,
+    "order": 1,
+    "category": 2
+  },
+  {
+    "id": "draconic_diver",
+    "type": "enemy",
+    "attack": 20,
+    "defense": 10,
+    "order": 2,
+    "category": 4
+  },
+  {
+    "id": "draconic_mage",
+    "type": "enemy",
+    "attack": 32,
+    "defense": 10,
+    "order": 3,
+    "category": 1
+  },
+  {
+    "id": "draconic_leader",
+    "type": "enemy",
+    "attack": 80,
+    "defense": 65,
+    "order": 3,
+    "category": 1
+  },
+  {
+    "id": "eternal_guardian",
+    "type": "enemy",
+    "attack": 22,
+    "defense": 84,
+    "order": 1,
+    "category": 3
+  },
+  {
+    "id": "ettin",
+    "type": "enemy",
+    "attack": 39,
+    "defense": 67,
+    "order": 1,
+    "category": 3
+  },
+  {
+    "id": "fallen_angel",
+    "type": "enemy",
+    "attack": 150,
+    "defense": 100,
+    "order": 3,
+    "cap": 1,
+    "category": 2
+  },
+  {
+    "id": "frost_elemental",
+    "type": "enemy",
+    "attack": 20,
+    "defense": 42,
+    "order": 1,
+    "category": 1
+  },
+  {
+    "id": "frost_giant",
+    "type": "enemy",
+    "attack": 112,
+    "defense": 140,
+    "order": 2,
+    "cap": 1,
+    "category": 3
+  },
+  {
+    "id": "fire_elemental",
+    "type": "enemy",
+    "attack": 28,
+    "defense": 28,
+    "order": 1,
+    "category": 1
+  },
+  {
+    "id": "gargoyle",
+    "type": "enemy",
+    "attack": 8,
+    "defense": 28,
+    "order": 1,
+    "category": 3
+  },
+  {
+    "id": "golem",
+    "type": "enemy",
+    "attack": 11,
+    "defense": 42,
+    "order": 1,
+    "category": 3
+  },
+  {
+    "id": "gulud",
+    "type": "enemy",
+    "attack": 250,
+    "defense": 180,
+    "order": 3,
+    "cap": 1,
+    "category": 1
+  },
+  {
+    "id": "korrigan_slinger",
+    "type": "enemy",
+    "attack": 3,
+    "defense": 2,
+    "order": 2,
+    "category": 1
+  },
+  {
+    "id": "korrigan_swindler",
+    "type": "enemy",
+    "attack": 3,
+    "defense": 5,
+    "order": 1,
+    "category": 2
+  },
+  {
+    "id": "earth_elemental",
+    "type": "enemy",
+    "attack": 20,
+    "defense": 48,
+    "order": 1,
+    "category": 3
+  },
+  {
+    "id": "harpy",
+    "type": "enemy",
+    "attack": 6,
+    "defense": 6,
+    "order": 1,
+    "category": 4
+  },
+  {
+    "id": "hobgoblin_archer",
+    "type": "enemy",
+    "attack": 11,
+    "defense": 4,
+    "order": 3,
+    "category": 1
+  },
+  {
+    "id": "hobgoblin_chieftain",
+    "type": "enemy",
+    "attack": 20,
+    "defense": 34,
+    "order": 2,
+    "cap": 1,
+    "category": 2
+  },
+  {
+    "id": "hobgoblin_grunt",
+    "type": "enemy",
+    "attack": 6,
+    "defense": 12,
+    "order": 1,
+    "category": 3
+  },
+  {
+    "id": "hydra",
+    "type": "enemy",
+    "attack": 950,
+    "defense": 900,
+    "order": 1,
+    "cap": 1,
+    "category": 4
+  },
+  {
+    "id": "gorgon",
+    "type": "enemy",
+    "attack": 950,
+    "defense": 600,
+    "order": 1,
+    "cap": 1,
+    "category": 2
+  },
+  {
+    "id": "lead_golem",
+    "type": "enemy",
+    "attack": 22,
+    "defense": 72,
+    "order": 1,
+    "category": 3
+  },
+  {
+    "id": "bandit",
+    "type": "enemy",
+    "attack": 3,
+    "defense": 4,
+    "order": 1,
+    "category": 2
+  },
+  {
+    "id": "barbarian_warrior",
+    "type": "enemy",
+    "attack": 13,
+    "defense": 6,
+    "order": 1,
+    "category": 2
+  },
+  {
+    "id": "barbarian_chosen",
+    "type": "enemy",
+    "attack": 30,
+    "defense": 12,
+    "order": 1,
+    "category": 2
+  },
+  {
+    "id": "barbarian_drummer",
+    "type": "enemy",
+    "attack": 6,
+    "defense": 18,
+    "order": 2,
+    "category": 3
+  },
+  {
+    "id": "barbarian_leader",
+    "type": "enemy",
+    "attack": 48,
+    "defense": 22,
+    "order": 1,
+    "category": 2
+  },
+  {
+    "id": "barbarian_king",
+    "type": "enemy",
+    "attack": 76,
+    "defense": 56,
+    "order": 3,
+    "cap": 1,
+    "category": 2
+  },
+  {
+    "id": "djinn",
+    "type": "enemy",
+    "attack": 46,
+    "defense": 36,
+    "order": 2,
+    "cap": 1,
+    "category": 1
+  },
+  {
+    "id": "fire_salamander",
+    "type": "enemy",
+    "attack": 32,
+    "defense": 20,
+    "order": 1,
+    "category": 4
+  },
+  {
+    "id": "galliard",
+    "type": "enemy",
+    "attack": 70,
+    "defense": 120,
+    "order": 2,
+    "cap": 1,
+    "category": 2
+  },
+  {
+    "id": "ghast",
+    "type": "enemy",
+    "attack": 6,
+    "defense": 8,
+    "order": 2,
+    "category": 4
+  },
+  {
+    "id": "ghoul",
+    "type": "enemy",
+    "attack": 4,
+    "defense": 5,
+    "order": 1,
+    "category": 2
+  },
+  {
+    "id": "giant_wasp",
+    "type": "enemy",
+    "attack": 8,
+    "defense": 4,
+    "order": 1,
+    "category": 4
+  },
+  {
+    "id": "goblin_marauder",
+    "type": "enemy",
+    "attack": 3,
+    "defense": 3,
+    "order": 1,
+    "category": 1
+  },
+  {
+    "id": "goblin_warrior",
+    "type": "enemy",
+    "attack": 3,
+    "defense": 4,
+    "order": 2,
+    "category": 2
+  },
+  {
+    "id": "goblin_wolfrider",
+    "type": "enemy",
+    "attack": 6,
+    "defense": 7,
+    "order": 2,
+    "category": 4
+  },
+  {
+    "id": "goblin_overlord",
+    "type": "enemy",
+    "attack": 20,
+    "defense": 15,
+    "order": 3,
+    "cap": 1,
+    "category": 2
+  },
+  {
+    "id": "lich",
+    "type": "enemy",
+    "attack": 60,
+    "defense": 50,
+    "order": 3,
+    "cap": 1,
+    "category": 1
+  },
+  {
+    "id": "ball_lightning",
+    "type": "enemy",
+    "attack": 55,
+    "defense": 20,
+    "order": 1,
+    "category": 4
+  },
+  {
+    "id": "lizard_warrior",
+    "type": "enemy",
+    "attack": 12,
+    "defense": 12,
+    "order": 1,
+    "category": 2
+  },
+  {
+    "id": "lizard_archer",
+    "type": "enemy",
+    "attack": 13,
+    "defense": 6,
+    "order": 3,
+    "category": 1
+  },
+  {
+    "id": "lizard_shaman",
+    "type": "enemy",
+    "attack": 22,
+    "defense": 32,
+    "order": 3,
+    "category": 1
+  },
+  {
+    "id": "lizard_commander",
+    "type": "enemy",
+    "attack": 50,
+    "defense": 75,
+    "order": 3,
+    "category": 1
+  },
+  {
+    "id": "katana_samurai",
+    "type": "enemy",
+    "attack": 26,
+    "defense": 28,
+    "order": 1,
+    "category": 2
+  },
+  {
+    "id": "markanat",
+    "type": "enemy",
+    "attack": 900,
+    "defense": 600,
+    "order": 1,
+    "cap": 1,
+    "category": 4
+  },
+  {
+    "id": "myconid",
+    "type": "enemy",
+    "attack": 3,
+    "defense": 10,
+    "order": 1,
+    "category": 3
+  },
+  {
+    "id": "musket_ashigaru",
+    "type": "enemy",
+    "attack": 22,
+    "defense": 18,
+    "order": 2,
+    "category": 2
+  },
+  {
+    "id": "hill_giant",
+    "type": "enemy",
+    "attack": 20,
+    "defense": 36,
+    "order": 1,
+    "category": 3
+  },
+  {
+    "id": "minotaur",
+    "type": "enemy",
+    "attack": 1000,
+    "defense": 1800,
+    "order": 1,
+    "cap": 1,
+    "category": 3
+  },
+  {
+    "id": "mountain_giant",
+    "type": "enemy",
+    "attack": 34,
+    "defense": 42,
+    "order": 3,
+    "category": 3
+  },
+  {
+    "id": "pillager",
+    "type": "enemy",
+    "attack": 3,
+    "defense": 5,
+    "order": 1,
+    "category": 2
+  },
+  {
+    "id": "deserter",
+    "type": "enemy",
+    "attack": 7,
+    "defense": 6,
+    "order": 2,
+    "category": 2
+  },
+  {
+    "id": "snake",
+    "type": "enemy",
+    "attack": 4,
+    "defense": 4,
+    "order": 1,
+    "category": 4
+  },
+  {
+    "id": "giant_snake",
+    "type": "enemy",
+    "attack": 16,
+    "defense": 8,
+    "order": 2,
+    "category": 4
+  },
+  {
+    "id": "ravenous_crab",
+    "type": "enemy",
+    "attack": 2,
+    "defense": 1,
+    "order": 1,
+    "category": 4
+  },
+  {
+    "id": "spider",
+    "type": "enemy",
+    "attack": 3,
+    "defense": 2,
+    "order": 1,
+    "category": 4
+  },
+  {
+    "id": "sluagh",
+    "type": "enemy",
+    "attack": 26,
+    "defense": 6,
+    "order": 1,
+    "category": 4
+  },
+  {
+    "id": "giant_spider",
+    "type": "enemy",
+    "attack": 10,
+    "defense": 8,
+    "order": 2,
+    "category": 4
+  },
+  {
+    "id": "skeleton",
+    "type": "enemy",
+    "attack": 2,
+    "defense": 2,
+    "order": 1,
+    "category": 3
+  },
+  {
+    "id": "skeletal_knight",
+    "type": "enemy",
+    "attack": 18,
+    "defense": 22,
+    "order": 1,
+    "category": 2
+  },
+  {
+    "id": "skullface",
+    "type": "enemy",
+    "attack": 76,
+    "defense": 60,
+    "order": 3,
+    "cap": 1,
+    "category": 1
+  },
+  {
+    "id": "son_atamar",
+    "type": "enemy",
+    "attack": 22,
+    "defense": 20,
+    "order": 1,
+    "category": 2
+  },
+  {
+    "id": "swamp_horror",
+    "type": "enemy",
+    "attack": 900,
+    "defense": 1400,
+    "order": 1,
+    "cap": 1,
+    "category": 3
+  },
+  {
+    "id": "spectra_memory",
+    "type": "enemy",
+    "attack": 5,
+    "defense": 8,
+    "order": 1,
+    "category": 3
+  },
+  {
+    "id": "succubus",
+    "type": "enemy",
+    "attack": 37,
+    "defense": 23,
+    "order": 1,
+    "category": 2
+  },
+  {
+    "id": "succubus_queen",
+    "type": "enemy",
+    "attack": 1500,
+    "defense": 1750,
+    "order": 2,
+    "cap": 1,
+    "category": 1
+  },
+  {
+    "id": "zombie",
+    "type": "enemy",
+    "attack": 3,
+    "defense": 3,
+    "order": 1,
+    "category": 3
+  },
+  {
+    "id": "ghost",
+    "type": "enemy",
+    "attack": 5,
+    "defense": 5,
+    "order": 2,
+    "category": 4
+  },
+  {
+    "id": "gnoll_leader",
+    "type": "enemy",
+    "attack": 23,
+    "defense": 18,
+    "order": 2,
+    "cap": 1,
+    "category": 2
+  },
+  {
+    "id": "gnoll_raider",
+    "type": "enemy",
+    "attack": 6,
+    "defense": 5,
+    "order": 1,
+    "category": 2
+  },
+  {
+    "id": "oni",
+    "type": "enemy",
+    "attack": 45,
+    "defense": 99,
+    "order": 1,
+    "category": 3
+  },
+  {
+    "id": "orc_champion",
+    "type": "enemy",
+    "attack": 35,
+    "defense": 130,
+    "order": 1,
+    "category": 2
+  },
+  {
+    "id": "orc_berserker",
+    "type": "enemy",
+    "attack": 55,
+    "defense": 11,
+    "order": 1,
+    "category": 2
+  },
+  {
+    "id": "orc_flame_caster",
+    "type": "enemy",
+    "attack": 45,
+    "defense": 12,
+    "order": 3,
+    "category": 1
+  },
+  {
+    "id": "orc_ironskin",
+    "type": "enemy",
+    "attack": 18,
+    "defense": 169,
+    "order": 1,
+    "category": 3
+  },
+  {
+    "id": "orc_shaman",
+    "type": "enemy",
+    "attack": 33,
+    "defense": 28,
+    "order": 3,
+    "category": 1
+  },
+  {
+    "id": "orc_stone_thrower",
+    "type": "enemy",
+    "attack": 31,
+    "defense": 10,
+    "order": 3,
+    "category": 1
+  },
+  {
+    "id": "orc_warg_rider",
+    "type": "enemy",
+    "attack": 33,
+    "defense": 70,
+    "order": 2,
+    "category": 4
+  },
+  {
+    "id": "orc_warlord",
+    "type": "enemy",
+    "attack": 70,
+    "defense": 150,
+    "order": 2,
+    "category": 2
+  },
+  {
+    "id": "orc_warrior",
+    "type": "enemy",
+    "attack": 25,
+    "defense": 63,
+    "order": 1,
+    "category": 2
+  },
+  {
+    "id": "orc_worker",
+    "type": "enemy",
+    "attack": 17,
+    "defense": 48,
+    "order": 1,
+    "category": 3
+  },
+  {
+    "id": "necromancer",
+    "type": "enemy",
+    "attack": 28,
+    "defense": 15,
+    "order": 3,
+    "cap": 1,
+    "category": 1
+  },
+  {
+    "id": "imp",
+    "type": "enemy",
+    "attack": 3,
+    "defense": 1,
+    "order": 2,
+    "category": 1
+  },
+  {
+    "id": "lesser_demon",
+    "type": "enemy",
+    "attack": 8,
+    "defense": 8,
+    "order": 1,
+    "category": 3
+  },
+  {
+    "id": "greater_demon",
+    "type": "enemy",
+    "attack": 16,
+    "defense": 16,
+    "order": 3,
+    "category": 2
+  },
+  {
+    "id": "griffin",
+    "type": "enemy",
+    "attack": 42,
+    "defense": 58,
+    "order": 1,
+    "category": 4
+  },
+  {
+    "id": "kobold",
+    "type": "enemy",
+    "attack": 3,
+    "defense": 2,
+    "order": 1,
+    "category": 2
+  },
+  {
+    "id": "kobold_champion",
+    "type": "enemy",
+    "attack": 5,
+    "defense": 12,
+    "order": 1,
+    "category": 3
+  },
+  {
+    "id": "kobold_king",
+    "type": "enemy",
+    "attack": 42,
+    "defense": 48,
+    "order": 1,
+    "cap": 1,
+    "category": 2
+  },
+  {
+    "id": "naga",
+    "type": "enemy",
+    "attack": 12,
+    "defense": 12,
+    "order": 1,
+    "category": 4
+  },
+  {
+    "id": "nikharul",
+    "type": "enemy",
+    "attack": 780,
+    "defense": 1020,
+    "order": 3,
+    "cap": 1,
+    "category": 1
+  },
+  {
+    "id": "red_dragon",
+    "type": "enemy",
+    "attack": 280,
+    "defense": 180,
+    "order": 3,
+    "cap": 1,
+    "category": 4
+  },
+  {
+    "id": "titan",
+    "type": "enemy",
+    "attack": 1,
+    "defense": 52000,
+    "order": 1,
+    "cap": 1,
+    "category": 2
+  },
+  {
+    "id": "troll_cave",
+    "type": "enemy",
+    "attack": 16,
+    "defense": 28,
+    "order": 1,
+    "category": 3
+  },
+  {
+    "id": "troll_battle",
+    "type": "enemy",
+    "attack": 42,
+    "defense": 56,
+    "order": 1,
+    "category": 2
+  },
+  {
+    "id": "tyrannosaurus",
+    "type": "enemy",
+    "attack": 1750,
+    "defense": 1200,
+    "order": 1,
+    "cap": 1,
+    "category": 4
+  },
+  {
+    "id": "vampire",
+    "type": "enemy",
+    "attack": 80,
+    "defense": 90,
+    "order": 3,
+    "cap": 1,
+    "category": 2
+  },
+  {
+    "id": "vampire_bat",
+    "type": "enemy",
+    "attack": 2,
+    "defense": 1,
+    "order": 1,
+    "category": 4
+  },
+  {
+    "id": "vampire_servant",
+    "type": "enemy",
+    "attack": 15,
+    "defense": 32,
+    "order": 1,
+    "category": 3
+  },
+  {
+    "id": "velociraptors",
+    "type": "enemy",
+    "attack": 37,
+    "defense": 22,
+    "order": 1,
+    "category": 4
+  },
+  {
+    "id": "werewolf",
+    "type": "enemy",
+    "attack": 1150,
+    "defense": 600,
+    "order": 1,
+    "cap": 1,
+    "category": 1
+  },
+  {
+    "id": "wendigo",
+    "type": "enemy",
+    "attack": 47,
+    "defense": 39,
+    "order": 1,
+    "category": 2
+  },
+  {
+    "id": "wind_elemental",
+    "type": "enemy",
+    "attack": 22,
+    "defense": 42,
+    "order": 1,
+    "category": 1
+  },
+  {
+    "id": "warg",
+    "type": "enemy",
+    "attack": 22,
+    "defense": 18,
+    "order": 1,
+    "category": 4
+  },
+  {
+    "id": "wolf",
+    "type": "enemy",
+    "attack": 4,
+    "defense": 4,
+    "order": 1,
+    "category": 4
+  },
+  {
+    "id": "wyvern",
+    "type": "enemy",
+    "attack": 32,
+    "defense": 28,
+    "order": 2,
+    "category": 4
+  }
+]
