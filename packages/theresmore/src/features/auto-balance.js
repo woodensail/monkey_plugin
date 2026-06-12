@@ -62,20 +62,20 @@ let _lastBalanceTime = 0;
 // 策略模式
 // ============================================================
 
-const STRATEGY_WEIGHTED = 'weighted';  // 方案 B：非线性权重 nextTTF
-const STRATEGY_UTILITY = 'utility';    // 方案 D：效用最大化
+const STRATEGY_SCARCITY = 'scarcity';  // 方案 A：稀缺加权 nextTTF
+const STRATEGY_UTILITY = 'utility';    // 方案 B：效用最大化
 const LS_KEY_STRATEGY = 'theresmore-plugin:auto-balance-strategy';
 
 const STRATEGY_LABELS = {
-  [STRATEGY_WEIGHTED]: '非线性权重',
+  [STRATEGY_SCARCITY]: '稀缺加权 nextTTF',
   [STRATEGY_UTILITY]: '效用最大化',
 };
 
 /** 从 localStorage 恢复策略模式 */
 function loadStrategy() {
   const saved = localStorage.getItem(LS_KEY_STRATEGY);
-  if (saved === STRATEGY_WEIGHTED || saved === STRATEGY_UTILITY) return saved;
-  return STRATEGY_WEIGHTED; // 默认
+  if (saved === STRATEGY_SCARCITY || saved === STRATEGY_UTILITY) return saved;
+  return STRATEGY_SCARCITY; // 默认
 }
 
 let _strategy = loadStrategy();
@@ -275,14 +275,17 @@ function greedyAllocate(marginal, popState) {
     return bestType;
   }
 
-  // ---- Phase 2 helpers: nextTTF with stock weight（方案 B） ----
+  // ---- Phase 2 helpers: nextTTF with scarcity weight（方案 A） ----
 
-  /** 资源存量权重：存量越低权重越大 */
-  function stockWeight(ratio) {
-    if (ratio >= 0.3) return 1;
-    if (ratio <= 0.05) return 10;
-    const t = (ratio - 0.05) / (0.3 - 0.05);
-    return 10 * (1 - t) + 1 * t;
+  /**
+   * 稀缺权重：存量越低权重越大
+   *
+   * 使用指数衰减函数 e^{-5x}，其中 x = current/max。
+   * 与效用最大化策略的 MU 函数相同，但这里是作为 nextTTF 的权重系数。
+   * 存量 0% 时权重 1，存量 50% 时权重 ≈ 0.082，存量 100% 时权重 ≈ 0.0067。
+   */
+  function scarcityWeight(ratio) {
+    return Math.exp(-5 * ratio);
   }
 
   function getWeightedNextTTFList() {
@@ -300,9 +303,9 @@ function greedyAllocate(marginal, popState) {
       const nextRate = currentRate + bestM;
       const baseTTF = nextRate > 0 ? remaining / nextRate : Infinity;
 
-      // 应用存量权重：存量越低，effective nextTTF 越大
+      // 应用稀缺权重：存量越低，effective nextTTF 越大
       const ratio = state.max > 0 ? state.current / state.max : 0;
-      const weight = stockWeight(ratio);
+      const weight = scarcityWeight(ratio);
       const weightedTTF = baseTTF === Infinity ? Infinity : baseTTF * weight;
 
       result.push({ resId, nextTTF: weightedTTF, popType: bestType });
@@ -316,31 +319,44 @@ function greedyAllocate(marginal, popState) {
     return result;
   }
 
-  // ---- Phase 2 helpers: utility maximization（方案 D） ----
+  // ---- Phase 2 helpers: utility maximization（方案 B） ----
 
   function getUtilityList() {
     const result = [];
+    const details = []; // 日志用
     for (const w of workers) {
       if (!marginal[w.id]) continue;
       if (allocation[w.id] >= w.cap) continue;
 
       let totalGain = 0;
       let hasValidResource = false;
+      const breakdown = [];
       for (const [resId, m] of Object.entries(marginal[w.id])) {
         if (EXCLUDED_RESOURCES.has(resId)) continue;
         const state = resourceState[resId];
         if (!state || state.max === Infinity || state.max <= 0) continue;
         hasValidResource = true;
         const ratio = Math.min(state.current / state.max, 1);
-        totalGain += m * (1 - ratio); // MU(x) = 1 - x
+        const mu = Math.exp(-5 * ratio); // MU(x) = e^{-5x}
+        const contrib = m * mu;
+        totalGain += contrib;
+        breakdown.push(`${resId}(cur=${state.current.toFixed(1)}/max=${state.max}, ratio=${(ratio*100).toFixed(1)}%, m=${m.toFixed(2)}, MU=${mu.toFixed(3)}, contrib=${contrib.toFixed(4)})`);
       }
 
       if (hasValidResource && totalGain > 0) {
         result.push({ popType: w.id, gain: totalGain });
+        details.push(`  ${w.id} (当前${w.value}人/bound:${allocation[w.id]}/cap:${w.cap}): gain=${totalGain.toFixed(4)}\n    ${breakdown.join('\n    ')}`);
       }
     }
 
     result.sort((a, b) => b.gain - a.gain);
+    console.log(`${LOG_PREFIX} [Utility] 本轮效用计算:`);
+    for (const d of details) console.log(d);
+    if (result.length > 0) {
+      console.log(`${LOG_PREFIX} [Utility] 选中: ${result[0].popType} (gain=${result[0].gain.toFixed(4)})`);
+    } else {
+      console.log(`${LOG_PREFIX} [Utility] 无可用分配`);
+    }
     return result;
   }
 
@@ -501,8 +517,8 @@ export function tick() {
 
 /** 切换策略模式（轮流切换） */
 export function cycleStrategy() {
-  if (_strategy === STRATEGY_WEIGHTED) _strategy = STRATEGY_UTILITY;
-  else _strategy = STRATEGY_WEIGHTED;
+  if (_strategy === STRATEGY_SCARCITY) _strategy = STRATEGY_UTILITY;
+  else _strategy = STRATEGY_SCARCITY;
   localStorage.setItem(LS_KEY_STRATEGY, _strategy);
   console.log(`${LOG_PREFIX} 策略切换为: ${STRATEGY_LABELS[_strategy]}`);
   return _strategy;
@@ -520,7 +536,7 @@ export function getStrategyLabel() {
 
 /** 手动设置策略模式 */
 export function setStrategy(mode) {
-  if (mode !== STRATEGY_WEIGHTED && mode !== STRATEGY_UTILITY) return;
+  if (mode !== STRATEGY_SCARCITY && mode !== STRATEGY_UTILITY) return;
   _strategy = mode;
   localStorage.setItem(LS_KEY_STRATEGY, _strategy);
 }
@@ -528,7 +544,7 @@ export function setStrategy(mode) {
 /** 获取所有策略模式列表 */
 export function getStrategies() {
   return [
-    { id: STRATEGY_WEIGHTED, label: STRATEGY_LABELS[STRATEGY_WEIGHTED] },
+    { id: STRATEGY_SCARCITY, label: STRATEGY_LABELS[STRATEGY_SCARCITY] },
     { id: STRATEGY_UTILITY, label: STRATEGY_LABELS[STRATEGY_UTILITY] },
   ];
 }

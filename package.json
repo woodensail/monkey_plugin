@@ -8,8 +8,7 @@
     "build:heart-of-creation": "pnpm -C packages/heart-of-creation build",
     "dev:theresmore": "pnpm -C packages/theresmore dev",
     "build:theresmore": "pnpm -C packages/theresmore build",
-    "build:all": "pnpm -r build",
-    "diag-mcp": "node packages/mcp-server/index.mjs"
+    "build:all": "pnpm -r build"
   },
   "devDependencies": {
     "vite": "^6.3.5",

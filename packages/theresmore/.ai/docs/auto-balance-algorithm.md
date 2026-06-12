@@ -190,33 +190,31 @@ function getNextTTFList(simRates, resourceState, marginal, allocation, workers):
 
 自动平衡支持两种 Phase 2 策略模式，可通过设置面板或 `cycleStrategy()` 运行时切换。
 
-#### 方案 B（默认）：非线性权重 nextTTF
+#### 方案 A（默认）：稀缺加权 nextTTF
 
 **动机**：纯 nextTTF 模式下，若多个资源的 `remaining/marginal` 相近，工人会平均分配。当各资源存量差距较大时（如木头 2% 而石头 20%），平均分配无法让低存量资源快速脱离危险线。
 
-**改进**：在 nextTTF 基础上乘以存量权重 `f(current/max)`：
+**改进**：在 nextTTF 基础上乘以稀缺权重 `f(current/max)`：
 
 ```
 effective_nextTTF = nextTTF × f(current/max)
 ```
 
-其中 `f(x)` 是单调递减的分段线性函数：
+其中 `f(x)` 是指数衰减函数：
 
 ```
-f(x) = 10             x ≤ 0.05
-       10 → 1 线性插值  0.05 < x < 0.3
-       1              x ≥ 0.3
+f(x) = e^{-5x}
 ```
 
-存量低于 5% 时权重放大 10 倍，高于 30% 时回归 1 倍。
+存量 0% 时权重为 1（无衰减），存量 50% 时权重 ≈ 0.082（大幅衰减），存量 100% 时权重 ≈ 0.0067（几乎归零）。
 
-**效果**：存量极低的资源（如木头 2%）的 effective nextTTF 被放大 10 倍，工人优先集中填补低存量资源，直到底层资源回到安全区间后才回归 nextTTF 平衡。
+**效果**：存量低的资源的 effective nextTTF 相对更大（因衰减更少），工人优先填补低存量资源。当存量差距缩小后，各资源的权重趋于接近，回归 nextTTF 平衡。与效用最大化策略使用了相同的 `e^{-5x}` 函数，但这里是作为 nextTTF 的乘数权重而非直接作为效用增益。
 
-#### 方案 D：效用最大化（Utility Maximization）
+#### 方案 B：效用最大化（Utility Maximization）
 
 **动机**：不通过 TTF 间接比较，直接从当前存量出发计算每个工种分配一人的边际效用增益。
 
-**定义**：边际效用函数 `MU(x) = 1 - x`，其中 `x = current / max`。
+**定义**：边际效用函数 `MU(x) = e^{-5x}`，其中 `x = current / max`。
 
 每个工种 `p` 的效用增益为：
 
@@ -235,7 +233,7 @@ gain(p) = Σ_j marginal[p][j] × MU(current_j / max_j)
 
 **与 nextTTF 族的差异**：
 
-| 维度 | nextTTF（含方案 B） | 效用最大化（方案 D） |
+| 维度 | nextTTF（含方案 A） | 效用最大化（方案 B） |
 |---|---|---|
 | 核心比较量 | 预期满仓时间 | 边际效用 × 产出 |
 | 存量处理 | 间接通过 remaining/rate 或权重 | 直接通过 MU(current/max) |

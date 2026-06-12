@@ -5,10 +5,14 @@
  * 通过 plugin-settings 面板开关控制，支持页面刷新持久化。
  *
  * 实现方式：
- *   开启时直接将 run.caps[].value ×10，
+ *   开启时直接将资源类 run.caps[].value ×10，
  *   同时 hook ResourcesStore.updateCap 和 _getResourceBaseCap，
  *   让所有未来的储量增加（新建建筑/研发科技/学习法术等）也自动 ×10。
  *   关闭时 ÷10 还原并移除 hooks。
+ *
+ * 排除规则：
+ *   - 工人上限（人口类型如 farmer、miner 等）不受影响
+ *   - 军队上限（army）不受影响
  *
  * localStorage 持久化：
  *   浏览器关闭/页面刷新后，若 cheat 之前已开启，
@@ -28,18 +32,46 @@ export function isEnabled() {
 }
 
 /**
- * 安装 hooks：updateCap 和 _getResourceBaseCap 返回值均 ×10
+ * 判断某个 cap ID 是否应受储量翻倍影响。
+ *
+ * 资源类 cap（gold、food、wood、stone 等储量上限）应翻倍；
+ * 人口类 cap（farmer、miner 等工人上限）和军队上限（army）不应翻倍。
+ */
+function shouldAffectCap(store, capId) {
+  // 军队上限不受影响
+  if (capId === 'army') return false;
+
+  // 人口上限（各类工人）不受影响
+  // PopulationStore.updateCap 将所有人口类型记录到 run.population 中
+  if (store.run.population && store.run.population.some(p => p.id === capId)) return false;
+
+  // unemployed 不在 run.population 中，但它也是人口类 cap，不应翻倍
+  if (capId === 'unemployed') return false;
+
+  return true;
+}
+
+/**
+ * 安装 hooks：只对资源类 cap 做 ×10 拦截
  */
 function installHooks(store) {
   if (_origUpdateCap) return;
 
   _origUpdateCap = store.ResourcesStore.updateCap;
   store.ResourcesStore.updateCap = function (id, value) {
+    if (!shouldAffectCap(store, id)) {
+      return _origUpdateCap.call(this, id, value);
+    }
     return _origUpdateCap.call(this, id, value * 10);
   };
 
   _origGetBaseCap = store.ResourcesStore._getResourceBaseCap;
   store.ResourcesStore._getResourceBaseCap = function (id) {
+    // _getResourceBaseCap 在资源定义（Qe.Z）中查找，非资源类型返回 0
+    // 为一致性加上检查，避免未来引入依赖此 hook 的非资源调用
+    if (!shouldAffectCap(store, id)) {
+      return _origGetBaseCap.call(this, id);
+    }
     return _origGetBaseCap.call(this, id) * 10;
   };
 }
@@ -71,7 +103,7 @@ function saveEnabled(val) {
 }
 
 /**
- * 启用作弊：×10 现有 caps + 安装 hooks
+ * 启用作弊：×10 现有资源 caps + 安装 hooks
  * @returns {boolean} 是否成功
  */
 export function enable() {
@@ -83,20 +115,22 @@ export function enable() {
     return false;
   }
 
-  // ×10 现有储量上限
+  // ×10 现有资源储量上限（跳过工人和军队）
   store.run.caps.forEach((cap) => {
-    cap.value *= 10;
+    if (shouldAffectCap(store, cap.id)) {
+      cap.value *= 10;
+    }
   });
 
   installHooks(store);
   _active = true;
   saveEnabled(true);
-  console.log(`${LOG_PREFIX} 已启用，所有储量上限 ×10`);
+  console.log(`${LOG_PREFIX} 已启用，资源储量上限 ×10`);
   return true;
 }
 
 /**
- * 停用作弊：÷10 恢复 caps + 移除 hooks
+ * 停用作弊：÷10 恢复资源 caps + 移除 hooks
  * @returns {boolean} 是否成功
  */
 export function disable() {
@@ -108,9 +142,11 @@ export function disable() {
     return false;
   }
 
-  // ÷10 还原储量上限（所有值均为整数，往返精确）
+  // ÷10 还原储量上限（仅资源类，工人/军队保留不变）
   store.run.caps.forEach((cap) => {
-    cap.value /= 10;
+    if (shouldAffectCap(store, cap.id)) {
+      cap.value /= 10;
+    }
   });
 
   removeHooks(store);

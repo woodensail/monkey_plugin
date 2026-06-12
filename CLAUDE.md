@@ -6,7 +6,7 @@
 当用户报告 bug/异常/功能不工作时：
 1. **不得直接改代码**，必须先分析日志确定根因
 2. 查看现有日志输出（`console.log` 等），定位问题
-3. 若日志不足，通过注入 `diagLog()` 诊断代码获取更多信息（见第 4 节）
+3. 若日志不足，通过注入调试日志代码获取更多信息
 4. 给出分析结论后，再提修改方案
 
 ### 功能增强（有条件要求）
@@ -46,54 +46,14 @@ packages/<script-name>/
 5. **错误处理**：入口 tick 函数用 `try-catch` 包裹，关键操作失败时 `console.error`
 6. **文件组织**：每个文件只导出紧密相关的功能，不超过 300 行
 
-## 4. 浏览器日志调试（monkey-diag）
-
-项目通过全局 MCP 工具 `monkey-diag` 进行浏览器诊断调试。使用前可手动调用 `/monkey-diag` command 查看完整说明。
-
-### MCP 工具
-
-| 工具 | 用途 |
-|---|---|
-| `diag_capture` | 等待 `[DIAG-START]` ~ `[DIAG-END]` 标记间的日志 |
-| `diag_recent_logs` | 获取最近 N 条日志，不依赖标记 |
-| `diag_get_injection_code` | 获取 `diag-log.js` / `userscript.js` 模板代码 |
-
-### 调试流程（油猴脚本，如 Theresmore）
-
-1. 在代码中插入 `diagLog('[DIAG-START] label')` 和 `diagLog('[DIAG-END] label')` 包裹待观察的代码段
-2. Vite HMR 推送或手动刷新页面触发执行
-3. 调用 `diag_capture` 等待日志返回
-4. AI 分析日志确定根因，修改代码，移除诊断代码
-
-```js
-// 示例：
-diagLog('[DIAG-START] resource-timer-check');
-diagLog('panel rows:', rows.length);
-diagLog('first row data:', resource);
-diagLog('[DIAG-END] resource-timer-check');
-```
-
-### 调试流程（纯 JS — 非油猴项目）
-
-1. 调 `diag_get_injection_code` 获取 `diag-log.js` 模板
-2. 将代码注入到目标页面（`<script>` / `import` / Console evval）
-3. 在关键位置添加 `diagLog()` 调用
-4. 刷新页面 → 调 `diag_capture` 捕获
-
-### 注意事项
-
-- `diagLog` 仅在主动调试时使用，生产日志用普通 `console.log`
-- 调试完成后**必须移除** `diagLog` 相关代码，避免遗留 WS 连接
-- 日志通过 `ws://localhost:19520` 明文传输，仅限本地开发
-
-## 5. 文档同步
+## 4. 文档同步
 
 - 引入新术语时，如有包级 `.ai/CONTEXT.md`，同步更新术语表
 - 修改核心数据流（Store 访问、资源读取）时，更新对应包 `.ai/docs/` 下的架构文档
 - 出现符合三条件的架构决策时创建 ADR（难以逆转、缺上下文会困惑、有真实取舍）
 - AI 发现 CLAUDE.md 中的约定有改进价值时主动提醒
 
-## 6. 背景上下文
+## 5. 背景上下文
 
 - **Monorepo 结构**：根目录存放全局配置，各游戏脚本在 `packages/<name>/` 下独立开发
 - **构建工具**：Vite + vite-plugin-monkey，`pnpm dev:<name>` 热更新开发
