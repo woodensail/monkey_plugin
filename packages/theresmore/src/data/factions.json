@@ -67,7 +67,7 @@
     "army": [
       {
         "id": "archer",
-        "value": 80
+        "value": 110
       },
       {
         "id": "warrior",
@@ -176,7 +176,7 @@
       },
       {
         "id": "light_cavarly",
-        "value": 80
+        "value": 120
       },
       {
         "id": "commander",
@@ -289,7 +289,7 @@
       },
       {
         "id": "knight",
-        "value": 50
+        "value": 100
       },
       {
         "id": "commander",
@@ -400,11 +400,11 @@
       },
       {
         "id": "spearman",
-        "value": 40
+        "value": 80
       },
       {
         "id": "heavy_warrior",
-        "value": 30
+        "value": 50
       },
       {
         "id": "commander",
@@ -506,7 +506,7 @@
     "army": [
       {
         "id": "lizard_warrior",
-        "value": 200
+        "value": 250
       },
       {
         "id": "lizard_archer",
@@ -622,7 +622,7 @@
     "army": [
       {
         "id": "draconic_warrior",
-        "value": 200
+        "value": 250
       },
       {
         "id": "draconic_diver",
@@ -746,7 +746,7 @@
       },
       {
         "id": "cavarly_archer",
-        "value": 60
+        "value": 100
       },
       {
         "id": "daimyo",
@@ -770,6 +770,103 @@
         "type": "resource",
         "id": "steel",
         "value": 20,
+        "perc": true
+      }
+    ]
+  },
+  {
+    "id": "kobu_dominion_r",
+    "found": [
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "relationship": 50,
+    "esp": 70,
+    "level": 7,
+    "reqFound": [
+      {
+        "type": "building",
+        "id": "kobu_crystal",
+        "value": 1
+      }
+    ],
+    "reqDelegation": [
+      {
+        "type": "resource",
+        "id": "natronite",
+        "value": 10000
+      }
+    ],
+    "reqImproveRelationship": [
+      {
+        "type": "resource",
+        "id": "natronite",
+        "value": 20000
+      }
+    ],
+    "commercial": [
+      {
+        "type": "resource",
+        "id": "natronite",
+        "value": -5
+      },
+      {
+        "type": "resource",
+        "id": "research",
+        "value": 25
+      }
+    ],
+    "alliance": [
+      {
+        "type": "resource",
+        "id": "research",
+        "value": 30
+      }
+    ],
+    "army": [
+      {
+        "id": "mobile_turret",
+        "value": 250
+      },
+      {
+        "id": "hover_tank",
+        "value": 450
+      },
+      {
+        "id": "mechanical_wolf",
+        "value": 650
+      },
+      {
+        "id": "giant_death_robot",
+        "value": 1
+      }
+    ],
+    "gen": [
+      {
+        "type": "resource",
+        "id": "fame",
+        "value": 250,
+        "fix": true
+      },
+      {
+        "type": "resource",
+        "id": "steel",
+        "value": 10,
+        "perc": true
+      },
+      {
+        "type": "resource",
+        "id": "crystal",
+        "value": 10,
+        "perc": true
+      },
+      {
+        "type": "resource",
+        "id": "natronite",
+        "value": 10,
         "perc": true
       }
     ]
@@ -800,7 +897,7 @@
       },
       {
         "id": "kobold_champion",
-        "value": 50
+        "value": 70
       },
       {
         "id": "kobold",
@@ -847,7 +944,7 @@
       },
       {
         "id": "barbarian_chosen",
-        "value": 20
+        "value": 50
       },
       {
         "id": "barbarian_drummer",
@@ -855,7 +952,7 @@
       },
       {
         "id": "barbarian_warrior",
-        "value": 120
+        "value": 150
       }
     ],
     "gen": [
@@ -913,11 +1010,11 @@
       },
       {
         "id": "skeletal_knight",
-        "value": 750
+        "value": 500
       },
       {
         "id": "skeleton",
-        "value": 8000
+        "value": 2200
       }
     ],
     "gen": [
@@ -940,6 +1037,297 @@
     ]
   },
   {
+    "id": "oda_army",
+    "found": [
+      0
+    ],
+    "esp": 40,
+    "level": 8,
+    "reqFound": [
+      {
+        "type": "tech",
+        "id": "war_nobunaga",
+        "value": 1
+      }
+    ],
+    "relationship": 0,
+    "army": [
+      {
+        "id": "oda_nobunaga_u",
+        "value": 1
+      },
+      {
+        "id": "oda_ashigaru_u",
+        "value": 10000
+      }
+    ],
+    "gen": [
+      {
+        "type": "resource",
+        "id": "fame",
+        "value": 150,
+        "fix": true
+      },
+      {
+        "type": "resource",
+        "id": "gold",
+        "value": 10
+      },
+      {
+        "type": "resource",
+        "id": "food",
+        "value": 25
+      }
+    ]
+  },
+  {
+    "id": "blue_dragon",
+    "found": [
+      0
+    ],
+    "esp": 65,
+    "level": 9,
+    "reqFound": [
+      {
+        "type": "tech",
+        "id": "enso_mythical_dragon",
+        "value": 1
+      }
+    ],
+    "relationship": 0,
+    "army": [
+      {
+        "id": "blue_dragon_u",
+        "value": 1
+      },
+      {
+        "id": "water_minion_u",
+        "value": 7500
+      }
+    ],
+    "gen": [
+      {
+        "type": "resource",
+        "id": "fame",
+        "value": 400,
+        "fix": true
+      },
+      {
+        "type": "resource",
+        "id": "mana",
+        "value": 25
+      },
+      {
+        "type": "resource",
+        "id": "crystal",
+        "value": 10
+      },
+      {
+        "type": "resource",
+        "id": "lumix",
+        "value": 1
+      }
+    ]
+  },
+  {
+    "id": "dark_knight_lord",
+    "found": [
+      26,
+      27,
+      28,
+      29,
+      30
+    ],
+    "esp": 65,
+    "level": 8,
+    "reqFound": [
+      {
+        "type": "tech",
+        "id": "dark_castle",
+        "value": 1
+      }
+    ],
+    "relationship": 0,
+    "army": [
+      {
+        "id": "dark_knight_lord",
+        "value": 1
+      },
+      {
+        "id": "dark_knight",
+        "value": 320
+      },
+      {
+        "id": "ancient_ghost",
+        "value": 1300
+      },
+      {
+        "id": "ancient_legionary",
+        "value": 1800
+      }
+    ],
+    "gen": [
+      {
+        "type": "resource",
+        "id": "fame",
+        "value": 250,
+        "fix": true
+      },
+      {
+        "type": "resource",
+        "id": "gold",
+        "value": 5
+      },
+      {
+        "type": "resource",
+        "id": "steel",
+        "value": 2.5
+      },
+      {
+        "type": "resource",
+        "id": "saltpetre",
+        "value": 2
+      },
+      {
+        "type": "resource",
+        "id": "lumix",
+        "value": 0.2
+      }
+    ]
+  },
+  {
+    "id": "baron_mordecai",
+    "found": [
+      0
+    ],
+    "esp": 65,
+    "level": 9,
+    "reqFound": [
+      {
+        "type": "building",
+        "id": "light_square_b",
+        "value": 5
+      }
+    ],
+    "relationship": 0,
+    "army": [
+      {
+        "id": "baron_mordecai_darkthorn",
+        "value": 1
+      },
+      {
+        "id": "vampire",
+        "value": 350
+      },
+      {
+        "id": "skeleton",
+        "value": 2200
+      },
+      {
+        "id": "ghost",
+        "value": 1500
+      },
+      {
+        "id": "ghoul",
+        "value": 2000
+      }
+    ],
+    "gen": [
+      {
+        "type": "resource",
+        "id": "fame",
+        "value": 300,
+        "fix": true
+      },
+      {
+        "type": "resource",
+        "id": "gold",
+        "value": 7
+      },
+      {
+        "type": "resource",
+        "id": "stone",
+        "value": 5
+      },
+      {
+        "type": "resource",
+        "id": "crystal",
+        "value": 2
+      },
+      {
+        "type": "resource",
+        "id": "lumix",
+        "value": 0.3
+      }
+    ]
+  },
+  {
+    "id": "hand_evil",
+    "found": [
+      0
+    ],
+    "esp": 75,
+    "level": 9,
+    "reqFound": [
+      {
+        "type": "tech",
+        "id": "activate_signal",
+        "value": 1
+      }
+    ],
+    "relationship": 0,
+    "army": [
+      {
+        "id": "hand_evil",
+        "value": 1
+      },
+      {
+        "id": "succubus",
+        "value": 540
+      },
+      {
+        "id": "spawn_evil",
+        "value": 540
+      },
+      {
+        "id": "greater_demon",
+        "value": 660
+      },
+      {
+        "id": "faceless_horror",
+        "value": 680
+      }
+    ],
+    "gen": [
+      {
+        "type": "resource",
+        "id": "fame",
+        "value": 350,
+        "fix": true
+      },
+      {
+        "type": "resource",
+        "id": "gold",
+        "value": 10
+      },
+      {
+        "type": "resource",
+        "id": "steel",
+        "value": 2
+      },
+      {
+        "type": "resource",
+        "id": "crystal",
+        "value": 2
+      },
+      {
+        "type": "resource",
+        "id": "lumix",
+        "value": 0.4
+      }
+    ]
+  },
+  {
     "id": "army_of_the_dead",
     "found": [
       0
@@ -948,11 +1336,11 @@
     "army": [
       {
         "id": "skeleton",
-        "value": 1500
+        "value": 1200
       },
       {
         "id": "zombie",
-        "value": 700
+        "value": 600
       }
     ]
   },
@@ -969,11 +1357,11 @@
       },
       {
         "id": "goblin_wolfrider",
-        "value": 30
+        "value": 50
       },
       {
         "id": "goblin_warrior",
-        "value": 70
+        "value": 90
       }
     ]
   },
@@ -990,7 +1378,7 @@
       },
       {
         "id": "draconic_warrior",
-        "value": 100
+        "value": 140
       }
     ]
   },
@@ -1007,7 +1395,7 @@
       },
       {
         "id": "demonic_musketeer",
-        "value": 120
+        "value": 170
       }
     ]
   },
@@ -1024,11 +1412,11 @@
       },
       {
         "id": "lesser_demon",
-        "value": 150
+        "value": 170
       },
       {
         "id": "greater_demon",
-        "value": 100
+        "value": 130
       }
     ]
   },
@@ -1041,11 +1429,11 @@
     "army": [
       {
         "id": "orc_warrior",
-        "value": 150
+        "value": 160
       },
       {
         "id": "orc_stone_thrower",
-        "value": 100
+        "value": 120
       }
     ],
     "hidden": true
@@ -1059,11 +1447,11 @@
     "army": [
       {
         "id": "orc_warrior",
-        "value": 180
+        "value": 190
       },
       {
         "id": "orc_berserker",
-        "value": 50
+        "value": 70
       }
     ],
     "hidden": true
@@ -1489,39 +1877,68 @@
     "army": [
       {
         "id": "orc_champion",
-        "value": 50
+        "value": 70
       },
       {
         "id": "orc_warrior",
-        "value": 135
+        "value": 155
       },
       {
         "id": "orc_ironskin",
-        "value": 135
+        "value": 155
       },
       {
         "id": "orc_berserker",
-        "value": 90
+        "value": 110
       },
       {
         "id": "orc_stone_thrower",
-        "value": 90
+        "value": 110
       },
       {
         "id": "orc_flame_caster",
-        "value": 90
+        "value": 110
       },
       {
         "id": "orc_shaman",
-        "value": 60
+        "value": 80
       },
       {
         "id": "orc_warg_rider",
-        "value": 90
+        "value": 130
       },
       {
         "id": "orc_warlord",
         "value": 9
+      }
+    ]
+  },
+  {
+    "id": "mindless_evil_boss",
+    "found": [
+      0
+    ],
+    "relationship": 0,
+    "army": [
+      {
+        "id": "mindless_evil_u",
+        "value": 1
+      },
+      {
+        "id": "spawn_evil",
+        "value": 8200
+      },
+      {
+        "id": "ghast",
+        "value": 700
+      },
+      {
+        "id": "faceless_horror",
+        "value": 190
+      },
+      {
+        "id": "archdemon",
+        "value": 140
       }
     ]
   }

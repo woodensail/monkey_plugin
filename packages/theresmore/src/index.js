@@ -8,6 +8,7 @@ import { showEnemyInfo } from './features/enemy-info.js';
 import { tick as autoBalanceTick, isEnabled as isAutoBalanceEnabled } from './features/auto-balance.js';
 import { tick as autoExploreTick, isEnabled as isAutoExploreEnabled } from './features/auto-explore.js';
 import { init as initSettings } from './features/plugin-settings.js';
+import { init as initAchievements } from './features/achievements.js';
 import { getGameVersion } from './core/game-data.js';
 
 const TICK_INTERVAL = 100; // ms
@@ -37,7 +38,9 @@ function init() {
   console.log('[Theresmore Plugin] 自动平衡工人: 默认开启，在设置面板切换');
   console.log('[Theresmore Plugin] 自动探索: 默认关闭，在设置面板切换');
   console.log('[Theresmore Plugin] 插件设置面板: 右上角 ⚙️ 按钮旁');
+  console.log('[Theresmore Plugin] 成就预览: 右上角 🏆 按钮');
   initSettings();
+  initAchievements();
 
   setInterval(tick, TICK_INTERVAL);
 }

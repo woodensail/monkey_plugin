@@ -94,8 +94,14 @@ function createGenElement(gen, index) {
   gen.forEach(g => {
     const spanV = document.createElement('span');
     spanV.className = 'ml-1 mr-1';
-    const label = i18nZh[g.id] || g.id;
-    const capLabel = g.type === 'cap' ? (i18nZh['cap'] || '上限') : '';
+    const dict = i18nZh.en || i18nZh;
+    // 新 i18n 使用 res_ 前缀（如 res_food="食物"）或 pop_ 前缀（如 pop_unemployed="失业"）
+    if (!i18nZh._debugged) { i18nZh._debugged = true;
+      console.log('[EnemyInfo] i18n 测试:', g.id, '→', dict[g.id] || dict['res_'+g.id] || dict['pop_'+g.id] || '(查不到)',
+        'i18n结构:', Object.keys(i18nZh)[0]);
+    }
+    const label = dict[g.id] || dict['res_' + g.id] || dict['pop_' + g.id] || g.id;
+    const capLabel = g.type === 'cap' ? (dict['cap'] || '上限') : '';
     const suffix =
       g.perc || g.id === 'fame' || g.id === 'luck' || g.id === 'unemployed' || g.type === 'cap'
         ? ''
