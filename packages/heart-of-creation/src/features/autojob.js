@@ -5,8 +5,21 @@
  *   - 每次全量重新分配（模拟计算理想分配后一次性写入 store）
  *   - Phase 1: 修复赤字 — 给 timeToEmpty 最短的资源加人，确保正增长
  *   - Phase 2: 平衡满仓时间 — 所有资源正增长时，给 TTF 最长的加人
- *   - 每日定时 + 结构性事件触发
+ *   - 定时执行（setInterval 1 秒间隔）
+ *
+ * 模块契约：enable / disable / toggle / isEnabled
+ * 持久化：通过 plugin-settings 中央配置统一管理
+ * 数据访问：通过 core/game-data 领域封装
  */
+import {
+  getState,
+  assignWorker as storeAssignWorker,
+  unassignWorker as storeUnassignWorker,
+  recalculateProduction as storeRecalculateProduction,
+  getBuildingSignature,
+} from '../core/game-data.js';
+
+import { getFoodUrgencyWeight, isFoodUrgent } from './food-urgency.js';
 
 // ============================================================
 // 可调参数
@@ -58,19 +71,15 @@ function pushRunRecord(record) {
 // ============================================================
 // 模块状态
 // ============================================================
-let _store = null;
 let _enabled = false;
-let _unsub = null;
+let _intervalId = null;
 
 /** 工位槽边际价值缓存 */
 let _slotCache = null;
 let _cacheSignature = null;
 
-/** 重入锁，防止 evaluate 递归触发自身 */
+/** 重入锁，防止 evaluate 执行超过间隔时间导致重叠 */
 let _evaluating = false;
-
-/** 上一次已知的 currentDay */
-let _lastDay = -1;
 
 // ============================================================
 // 工具函数
@@ -78,8 +87,9 @@ let _lastDay = -1;
 
 /**
  * 获取所有资源 ID（仅已解锁且有上限的）
+ * 保留原有实现（直接读 state 避免循环依赖）
  */
-function getResourceIds(state) {
+function _getResourceIds(state) {
   const ids = [];
   const res = state.resources || {};
   const caps = state.resourceCaps || {};
@@ -89,17 +99,6 @@ function getResourceIds(state) {
     }
   }
   return ids;
-}
-
-/**
- * 生成建筑签名，用于缓存失效检测
- */
-function getBuildingSignature(state) {
-  const b = state.buildings || {};
-  return Object.keys(b)
-    .sort()
-    .map(id => `${id}:${b[id].count}`)
-    .join(',');
 }
 
 // ============================================================
@@ -118,7 +117,7 @@ function buildSlotCache(state) {
   const sig = getBuildingSignature(state);
   if (_slotCache && _cacheSignature === sig) return _slotCache;
 
-  const s = _store.getState();
+  const s = getState();
   const cache = [];
   const buildings = s.buildings || {};
 
@@ -162,11 +161,13 @@ function buildSlotCache(state) {
         sl !== entry && !sl.isLocked && sl.currentWorkers > 0
       );
       if (donor) {
-        s.unassignWorker(donor.bId, donor.slotIndex);
+        storeUnassignWorker(donor.bId, donor.slotIndex);
         measureMarginal(entry);
-        s.assignWorker(donor.bId, donor.slotIndex);
-        s.recalculateProduction();
+        storeAssignWorker(donor.bId, donor.slotIndex);
+        storeRecalculateProduction();
       }
+      // 极端情况：无空闲工人且所有槽位也无工人时，该空槽 marginal={} / primaryOutput=null，
+      // 永不会被 findBestSlot 匹配。后续有空闲工人后(如人口增长)，下一轮评估会重新测量。
     }
   }
 
@@ -219,7 +220,7 @@ function determinePrimaryOutput(entry) {
  * 加入/撤走 1 个工人后 recalculateProduction，对比净速率变化
  */
 function measureMarginal(entry) {
-  const s = _store.getState();
+  const s = getState();
   const idle = s.idleWorkers ?? 0;
   const canAdd = entry.currentWorkers < entry.maxWorkers && idle > 0;
   const canRemove = entry.currentWorkers > 0;
@@ -231,12 +232,12 @@ function measureMarginal(entry) {
 
   // 读取当前各资源的净速率 (production - consumption)
   function readNetRates() {
-    const st = _store.getState();
+    const st = getState();
     const rates = {};
     const excluded = CONFIG.excludedResources;
     for (const [id, res] of Object.entries(st.resources || {})) {
       if (!res.isUnlocked) continue;
-      if (excluded.has(id)) continue; // 跳过排除列表中的资源
+      if (excluded.has(id)) continue;
       const prod = res.production ?? 0;
       const cons = res.consumption ?? 0;
       const net = prod - cons;
@@ -247,11 +248,11 @@ function measureMarginal(entry) {
 
   if (canAdd) {
     const ratesBefore = readNetRates();
-    s.assignWorker(entry.bId, entry.slotIndex);
-    s.recalculateProduction();
+    storeAssignWorker(entry.bId, entry.slotIndex);
+    storeRecalculateProduction();
     const ratesAfter = readNetRates();
-    s.unassignWorker(entry.bId, entry.slotIndex);
-    s.recalculateProduction();
+    storeUnassignWorker(entry.bId, entry.slotIndex);
+    storeRecalculateProduction();
 
     entry.marginal = {};
     const allKeys = new Set([...Object.keys(ratesBefore), ...Object.keys(ratesAfter)]);
@@ -261,11 +262,11 @@ function measureMarginal(entry) {
     }
   } else if (canRemove) {
     const ratesBefore = readNetRates();
-    s.unassignWorker(entry.bId, entry.slotIndex);
-    s.recalculateProduction();
+    storeUnassignWorker(entry.bId, entry.slotIndex);
+    storeRecalculateProduction();
     const ratesAfter = readNetRates();
-    s.assignWorker(entry.bId, entry.slotIndex);
-    s.recalculateProduction();
+    storeAssignWorker(entry.bId, entry.slotIndex);
+    storeRecalculateProduction();
 
     entry.marginal = {};
     const allKeys = new Set([...Object.keys(ratesBefore), ...Object.keys(ratesAfter)]);
@@ -284,7 +285,7 @@ function measureMarginal(entry) {
  * 读取当前实际净速率（直接从 resources 字段读取，排除非生产性资源）
  */
 function readCurrentNetRates() {
-  const st = _store.getState();
+  const st = getState();
   const rates = {};
   const excluded = CONFIG.excludedResources;
   for (const [id, res] of Object.entries(st.resources || {})) {
@@ -329,14 +330,34 @@ function findDeficitResources(rates, state) {
 }
 
 /**
- * 获取盈余资源列表（netRate > 0 且未满仓），按 timeToFull 降序排列
- * @param {Object} rates - 模拟速率 { [resId]: rate }
- * @param {Object} state - store state
- * @returns {string[]} 资源 ID 列表（最需要加人的在前）
+ * 稀缺权重：存量越低权重越大
+ *
+ * 使用指数衰减函数 e^{-5x}，其中 x = current/max。
+ * 存量 0% 时权重 1，存量 50% 时权重 ≈ 0.082，存量 100% 时权重 ≈ 0.0067。
  */
-function findTTFResources(rates, state) {
+function scarcityWeight(ratio) {
+  return Math.exp(-5 * ratio);
+}
+
+/**
+ * 获取稀缺加权 nextTTF 候选列表
+ *
+ * 对每个未满仓资源，找到其最佳可分配槽位，
+ * 计算分配 1 个工人后的预期满仓时间（nextTTF），
+ * 乘以稀缺权重，按加权 TTF 降序排列。
+ *
+ * 核心思路：越稀缺（存量低）的资源加权越大，
+ * 即使 raw TTF 较短也会优先获得分配。
+ *
+ * @param {Object} simulatedRates - 模拟速率 { [resId]: rate }
+ * @param {Object} state - store state
+ * @param {Array} allocatableSlots - 可分配的槽位列表
+ * @param {Object} assignedCounts - 当前模拟分配计数 { key: count }
+ * @returns {Array} 按 weightedTTF 降序的候选列表
+ */
+function getScarcityWeightedCandidates(simulatedRates, state, allocatableSlots, assignedCounts) {
   const excluded = CONFIG.excludedResources;
-  const ttfResources = [];
+  const candidates = [];
 
   for (const [id, res] of Object.entries(state.resources || {})) {
     if (!res.isUnlocked) continue;
@@ -347,25 +368,42 @@ function findTTFResources(rates, state) {
     const remaining = cap - (res.amount ?? 0);
     if (remaining <= 0) continue;
 
-    const rate = rates[id] ?? 0;
+    const slot = findBestSlot(id, allocatableSlots, assignedCounts);
+    if (!slot) continue;
 
-    // netRate ≤ 0 但未满仓 → 永远不会满仓，TTF = ∞
-    // 这类资源应在 Phase 2 中最优先分配
-    if (rate > 0) {
-      ttfResources.push({ id, ttf: remaining / rate });
-    } else {
-      ttfResources.push({ id, ttf: Infinity });
+    const bestM = slot.marginal[id] ?? 0;
+    if (bestM <= 0) continue;
+
+    const currentRate = simulatedRates[id] ?? 0;
+    const nextRate = currentRate + bestM;
+    const baseTTF = nextRate > 0 ? remaining / nextRate : Infinity;
+
+    // 稀缺权重：存量越低权重越大
+    const ratio = cap > 0 ? (res.amount ?? 0) / cap : 0;
+    const weight = scarcityWeight(ratio);
+    let weightedTTF = baseTTF === Infinity ? Infinity : baseTTF * weight;
+
+    // 食物紧缺权重加成：当食物因子未满时，给予极大的 TTF 乘数
+    // 使其在 Phase 2 平衡阶段优先获得工人分配
+    if (id === 'FOOD' && isFoodUrgent()) {
+      const foodWeight = getFoodUrgencyWeight();
+      if (foodWeight > 1) {
+        weightedTTF = weightedTTF === Infinity ? Infinity : weightedTTF * foodWeight;
+      }
     }
+
+    candidates.push({ resId: id, slot, weightedTTF, baseTTF, nextRate, remaining });
   }
 
-  // Infinity 排最前，其余按 TTF 降序
-  ttfResources.sort((a, b) => {
-    if (a.ttf === Infinity && b.ttf === Infinity) return 0;
-    if (a.ttf === Infinity) return -1;
-    if (b.ttf === Infinity) return 1;
-    return b.ttf - a.ttf;
+  // 按 weightedTTF 降序排列（Infinity 排最前）
+  candidates.sort((a, b) => {
+    if (a.weightedTTF === Infinity && b.weightedTTF === Infinity) return 0;
+    if (a.weightedTTF === Infinity) return -1;
+    if (b.weightedTTF === Infinity) return 1;
+    return b.weightedTTF - a.weightedTTF;
   });
-  return ttfResources.map(d => d.id);
+
+  return candidates;
 }
 
 /**
@@ -381,6 +419,8 @@ function findBestSlot(resId, allocatableSlots, assignedCounts) {
   let bestSlot = null;
   let bestMarginal = -Infinity;
 
+  // Pass 1: 精确匹配 — 找主产出为该资源的槽位
+  // 目的是优先使用对该资源产出最高的槽位
   for (const slot of allocatableSlots) {
     if (slot.primaryOutput !== resId) continue;
     const key = `${slot.bId}:${slot.slotIndex}`;
@@ -393,6 +433,25 @@ function findBestSlot(resId, allocatableSlots, assignedCounts) {
     if (marginal > bestMarginal) {
       bestMarginal = marginal;
       bestSlot = slot;
+    }
+  }
+
+  // Pass 2: 降级匹配 — 如果主产出匹配不到（该资源为多产出工位的副产出），
+  // 回退到任何对该资源有正边际的槽位
+  // 防止当资源出现赤字但无专属工位时的分配死角
+  if (!bestSlot) {
+    for (const slot of allocatableSlots) {
+      const key = `${slot.bId}:${slot.slotIndex}`;
+      const assigned = assignedCounts[key] ?? 0;
+      if (assigned >= slot.maxWorkers) continue;
+
+      const marginal = slot.marginal[resId] ?? 0;
+      if (marginal <= 0) continue;
+
+      if (marginal > bestMarginal) {
+        bestMarginal = marginal;
+        bestSlot = slot;
+      }
     }
   }
 
@@ -465,11 +524,10 @@ function logProductionEstimates(simulatedRates, state, slotCache, assignedCounts
  *   5. 输出估算产量用于验算
  */
 function evaluate() {
-  if (!_store) return;
   if (_evaluating) return;
   _evaluating = true;
 
-  const state = _store.getState();
+  const state = getState();
   console.log('[AutoJob] ═══ 开始评估 ═══');
   console.log(`状态: day=${state.currentDay}, idle=${state.idleWorkers ?? 0}, pop=${state.totalPopulation}`);
 
@@ -494,7 +552,7 @@ function evaluate() {
 
   // 打印当前库存
   console.groupCollapsed('[AutoJob] 当前库存');
-  for (const id of getResourceIds(state)) {
+  for (const id of _getResourceIds(state)) {
     const r = state.resources[id];
     const cap = state.resourceCaps?.[id] ?? 0;
     const rate = (r.production ?? 0) - (r.consumption ?? 0);
@@ -530,10 +588,9 @@ function evaluate() {
     // 找有多少 slot 的主产出是这个资源
     const matchSlots = allocatableSlots.filter(s => s.primaryOutput === id && s.maxWorkers > 0);
     const matchInfo = matchSlots.length > 0
-      ? matchSlots.map(s => {
-          const key = `${s.bId}:${s.slotIndex}`;
-          return `${s.bId}[${s.slotIndex}](m=${(s.marginal[id] ?? 0).toFixed(2)},max=${s.maxWorkers})`;
-        }).join(', ')
+      ? matchSlots.map(s =>
+          `${s.bId}[${s.slotIndex}](m=${(s.marginal[id] ?? 0).toFixed(2)},max=${s.maxWorkers})`
+        ).join(', ')
       : '无匹配槽';
     const status = remaining <= 0 ? '满仓'
       : rate > 0 ? `TTF=${Math.round(remaining / rate)}t`
@@ -583,35 +640,19 @@ function evaluate() {
 
     if (didAllocate) continue;
 
-    // Phase 2: 平衡满仓时间（所有资源正增长或速率为0）
-    const ttfResources = findTTFResources(simulatedRates, state);
-    if (ttfResources.length > 0) {
-      for (const resId of ttfResources) {
-        const slot = findBestSlot(resId, allocatableSlots, assignedCounts);
-        if (slot) {
-          const key = `${slot.bId}:${slot.slotIndex}`;
-          assignedCounts[key] = (assignedCounts[key] ?? 0) + 1;
-          for (const [r, m] of Object.entries(slot.marginal)) {
-            simulatedRates[r] = (simulatedRates[r] ?? 0) + m;
-          }
-          remainingWorkers--;
-          didAllocate = true;
-          iterationLog.push(`【平衡】${resId} → ${slot.bId}[${slot.slotIndex}]`);
-          break;
-        } else {
-          // 诊断：TTF 资源找不到匹配槽
-          const rate = simulatedRates[resId] ?? 0;
-          const avail = allocatableSlots.filter(s =>
-            s.primaryOutput === resId && (assignedCounts[`${s.bId}:${s.slotIndex}`] ?? 0) < s.maxWorkers
-          );
-          if (avail.length === 0) {
-            log(`  ${resId} TTF=${rate > 0 ? '有限' : '∞'} 但无主产出匹配槽, 跳过`);
-          } else {
-            const weak = avail.map(s => `  ${s.bId}[${s.slotIndex}] marginal=${(s.marginal[resId] ?? 0).toFixed(4)}`);
-            log(`  ${resId} 有匹配槽但 marginal ≤ 0:\n${weak.join('\n')}`);
-          }
-        }
+    // Phase 2: 稀缺加权 nextTTF
+    const candidates = getScarcityWeightedCandidates(simulatedRates, state, allocatableSlots, assignedCounts);
+    if (candidates.length > 0) {
+      const { resId, slot } = candidates[0];
+      const key = `${slot.bId}:${slot.slotIndex}`;
+      assignedCounts[key] = (assignedCounts[key] ?? 0) + 1;
+      for (const [r, m] of Object.entries(slot.marginal)) {
+        simulatedRates[r] = (simulatedRates[r] ?? 0) + m;
       }
+      remainingWorkers--;
+      didAllocate = true;
+      const curRatio = ((state.resources?.[resId]?.amount ?? 0) / (state.resourceCaps?.[resId] ?? 1) * 100).toFixed(1);
+      iterationLog.push(`【平衡】${resId}(存量${curRatio}%) → ${slot.bId}[${slot.slotIndex}]`);
     }
 
     if (!didAllocate) break;
@@ -627,6 +668,7 @@ function evaluate() {
   }
 
   // Step 4: 应用到 store
+  // 注意：delta 基于实时状态计算（slotCache 可能因缓存命中而含有过期 currentWorkers）
   let totalAssigns = 0;
   let totalUnassigns = 0;
 
@@ -634,22 +676,27 @@ function evaluate() {
     if (slot.isLocked) continue;
     const key = `${slot.bId}:${slot.slotIndex}`;
     const target = assignedCounts[key] ?? 0;
-    const delta = target - slot.currentWorkers;
+
+    // 从实时状态读取当前工人数（不依赖可能过期的缓存）
+    const liveState = getState();
+    const liveSlot = liveState.buildings?.[slot.bId]?.jobSlots?.[slot.slotIndex];
+    const currentWorkers = liveSlot?.assignedWorkers ?? 0;
+    const delta = target - currentWorkers;
 
     if (delta > 0) {
       for (let i = 0; i < delta; i++) {
-        state.assignWorker(slot.bId, slot.slotIndex);
+        storeAssignWorker(slot.bId, slot.slotIndex);
       }
       totalAssigns += delta;
     } else if (delta < 0) {
       for (let i = 0; i < -delta; i++) {
-        state.unassignWorker(slot.bId, slot.slotIndex);
+        storeUnassignWorker(slot.bId, slot.slotIndex);
       }
       totalUnassigns += -delta;
     }
   }
 
-  state.recalculateProduction();
+  storeRecalculateProduction();
 
   // Step 5: 输出估算产量
   console.groupCollapsed('[AutoJob] 分配后估算产量');
@@ -657,7 +704,7 @@ function evaluate() {
   console.groupEnd();
 
   // Step 6: 记录运行数据
-  const afterState = _store.getState();
+  const afterState = getState();
   pushRunRecord({
     t: Date.now(),
     d: state.currentDay,
@@ -682,94 +729,65 @@ function evaluate() {
 // ============================================================
 
 /**
- * store.subscribe 回调 — 监听所有状态变更
+ * 定时触发回调 — 每秒执行一次
  *
- * 触发条件：
- *   1. currentDay 变化 → 每日评估
- *   2. idleWorkers 增加 → 有新工人可分配
- *   3. 建筑数量变化 → 工位结构改变
+ * 在 _evaluating 重入锁保护下调用 evaluate()，
+ * 超过 1 秒的执行将被跳过，等待下一周期。
  */
-function onStateChange(newState, prevState) {
+function onTick() {
   if (!_enabled) return;
-
-  // 每日评估
-  const day = newState.currentDay;
-  if (day !== _lastDay) {
-    _lastDay = day;
-    log(`[Day ${day}] 每日评估触发`);
-    evaluate();
-    return; // 每日评估已覆盖，不再检查事件触发
-  }
-
-  // 结构性变化事件
-  let structuralChange = false;
-
-  // idleWorkers 变化
-  const newIdle = newState.idleWorkers ?? 0;
-  const prevIdle = prevState?.idleWorkers ?? 0;
-  if (newIdle !== prevIdle) {
-    log(`结构性变化：idleWorkers ${prevIdle} → ${newIdle}`);
-    structuralChange = true;
-  }
-
-  // 建筑数量变化
-  const newSig = getBuildingSignature(newState);
-  if (newSig !== _cacheSignature) {
-    log('结构性变化：建筑数量变化');
-    _cacheSignature = null; // 使缓存失效
-    structuralChange = true;
-  }
-
-  if (structuralChange) {
-    log('结构性事件触发评估');
-    evaluate();
-  }
-}
-
-// ============================================================
-// 公共 API
-// ============================================================
-
-/**
- * 初始化 AutoJob 模块
- * @param {Object} store - Zustand store 实例
- */
-export function init(store) {
-  _store = store;
-}
-
-/**
- * 启动智能调度
- */
-export function start() {
-  if (_enabled) return;
-  if (!_store) {
-    console.error('[AutoJob] 未初始化，请先调用 init(store)');
+  if (_evaluating) {
+    log('上一轮评估尚未完成，跳过本轮');
     return;
   }
+  evaluate();
+}
+
+// ============================================================
+// 模块契约
+// ============================================================
+
+/**
+ * 启用智能调度
+ * 启动定时器（1秒间隔）→ 立即执行首次评估
+ */
+export function enable() {
+  if (_enabled) return;
   _enabled = true;
-  _lastDay = _store.getState().currentDay ?? -1;
-  _unsub = _store.subscribe(onStateChange);
-  // 启动时强制执行一次评估（等效于过了一天）
-  console.log('[AutoJob] 智能调度已启动，强制执行首次评估');
+  _intervalId = setInterval(onTick, 1000);
+  console.log('[AutoJob] 智能调度已启用（定时1秒），执行首次评估');
   evaluate();
 }
 
 /**
- * 停止智能调度
+ * 禁用智能调度
+ * 停止定时器 + 清理缓存
  */
-export function stop() {
+export function disable() {
   if (!_enabled) return;
   _enabled = false;
-  if (_unsub) {
-    _unsub();
-    _unsub = null;
+  if (_intervalId !== null) {
+    clearInterval(_intervalId);
+    _intervalId = null;
   }
-  console.log('[AutoJob] 智能调度已停止');
+  _slotCache = null;
+  _cacheSignature = null;
+  console.log('[AutoJob] 智能调度已禁用');
+}
+
+/**
+ * 切换启用/禁用
+ * @returns {boolean} 切换后的状态
+ */
+export function toggle() {
+  if (_enabled) disable();
+  else enable();
+  return _enabled;
 }
 
 /**
  * 当前是否启用
+ * @returns {boolean}
  */
 export function isEnabled() {
   return _enabled;

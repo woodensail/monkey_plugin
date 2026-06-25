@@ -19,7 +19,7 @@
 计算基线（baseline）：当前速率 − 所有工人边际贡献之和
 从基线出发，模拟分配所有工人：
   Phase 1（赤字修复）：基线 < 0 的资源，按 TTE 从小到大逐个加人
-  Phase 2（TTF 平衡）：全部基线 ≥ 0 后，对未满仓资源按 TTF 从大到小加人
+  Phase 2（稀缺平衡）：全部基线 ≥ 0 后，按稀缺加权 nextTTF 降序加人
 将最终模拟分配写入游戏（对比当前分配，只输出差值）
 ```
 
@@ -34,13 +34,23 @@
 
 如果某资源的当前存量已低于 0（负数），应将其 TTE 视为负数，在排序中优先级更高（负 TTE < 正 TTE），从而优先修复。
 
-### 2.3 Phase 2 — 满仓平衡
+### 2.3 Phase 2 — 稀缺加权满仓平衡
 
-- 范围：所有未满仓资源（已满的暂停参与）
-- 排序：按 TTF（Time To Full）= remaining / rate，降序
-  - rate ≤ 0 但未满仓 → TTF = Infinity（永远不会满），最优先
-- 策略：为 TTF 最大的资源分配工人，然后重算 TTF 列表
-- 目的：让所有资源尽可能同时满仓
+- 范围：所有未满仓且有上限的资源
+- 排序：按**稀缺加权 nextTTF**（effective）降序
+- 策略：为 effective 最大的资源分配工人，然后重算候选列表
+- 目的：让所有资源尽可能同时满仓，且存量低的资源优先
+
+**与原始 TTF 的关键区别**：
+
+| 维度 | 原始 TTF | 稀缺加权 nextTTF |
+|---|---|---|
+| 公式 | `remaining / simRate` | `remaining / (simRate + bestMarginal) × weight` |
+| 无人分配的资源 | TTF = ∞（多个并列，靠命选） | effective = 有限值（唯一排序） |
+| 存量处理 | 不考虑 | 稀缺权重 `e^{-5×current/cap}` 使低存量优先 |
+| 振荡 | 多个 ∞ 资源轮流拿人 | 消除 |
+
+详见第 3、4 节公式定义。
 
 ---
 
@@ -60,7 +70,7 @@ baseline[res] = currentRate[res] − Σ(popType.marginal[res] × currentWorkers[
 
 边际产出 = **增加一个该类型工人，对某资源的净速率变化量**。
 
-两种主流计算方式：
+三种主流的计算方式：
 
 **方法 A：从游戏数据推算**
 - 直接从游戏引擎（或配置文件）读取各人口类型的基础产值
@@ -74,10 +84,34 @@ marginal = base × 基础乘数 × Π(1 + perc/100) + Σ(flat)
 - 其中 `perc/100` 中的 perc 本身是"百分比点数"（如 2 表示 +2%）
 - 百分比加成为**复利式**（multiplicative compounding），不是简单加法
 
-**方法 B：实测法**
-- 临时分配/收回一个工人，读取前后 DOM 速率变化量作为边际
-- 优点是精确、不依赖配置数据
+**方法 B：DOM 解析法**
+- 从 DOM 读取各资源行的当前 speed 文本
+- 临时分配/收回一个工人，对比前后 DOM 速率变化量作为边际
+- 优点是精确，不依赖配置数据
 - 缺点是涉及游戏状态写入，需要重入锁保护
+
+**方法 C：Store 实测法**
+- 直接从 Store（如 Zustand getState()）读取资源的 `production` / `consumption` 字段
+- 临时增减工人后触发 `recalculateProduction()`，对比前后的净速率差
+- 不操作 DOM，无文本解析损耗
+- 需要处理边际值缓存（slot cache）和重入锁
+
+### 3.3 稀缺加权 nextTTF
+
+Phase 2 的核心公式链：
+
+```
+bestMarginal[res] = max 有可用余量的单元中对该资源的贡献值
+nextRate[res]     = simRate[res] + bestMarginal[res]
+nextTTF[res]      = nextRate > 0 ? (cap - current) / nextRate : Infinity
+
+weight[res]       = e^(-5 × current / cap)   // 稀缺权重
+effective[res]    = nextTTF[res] × weight[res]  // Infinity 保持 Infinity
+```
+
+- 稀缺权重 `e^{-5x}` 在存量 0% 时 ≈ 1.0，存量 50% 时 ≈ 0.082，存量 100% 时 ≈ 0.0067
+- 低存量 → 高权重 → high effective → 优先分配
+- 候选列表按 effective 降序排列，选首项分配一个单元
 
 ---
 
@@ -132,12 +166,12 @@ Phase 1 需要的工人数 ≈ baseline / marginal ≈ 当前工人数。因此�
 
 ### 5.3 满仓振荡
 
-**表现**：某资源满仓后退出 TTF 列表，其工人被重新分配。下一 tick 该资源不满仓了，又需要工人回来。产生反复分配。
+**表现**：某资源满仓后退出候选列表，其工人被重新分配。下一 tick 该资源不满仓了，又需要工人回来。产生反复分配。
 
 **原因**：满仓资源从 Phase 2 完全排除，导致其工人在 tick 间被反复挪动。
 
 **缓解手段**：
-- 满仓后不排除该资源，而是将其 TTF 设为很小的值，排在队尾
+- 稀缺加权 nextTTF 天然缓解：满仓资源 `current ≈ cap` 时 `e^{-5×current/cap} ≈ 0.007`，effective 极低但**不为零**，排在队尾但不排除。下一 tick 存量下降后权重回升，工人自然回流
 - 或为满仓资源保留当前工人，不强制重新分配
 
 ### 5.4 负库存处理

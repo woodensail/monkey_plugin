@@ -58,4 +58,3 @@ packages/<script-name>/
 - **Monorepo 结构**：根目录存放全局配置，各游戏脚本在 `packages/<name>/` 下独立开发
 - **构建工具**：Vite + vite-plugin-monkey，`pnpm dev:<name>` 热更新开发
 - **已有文档**：theresmore 包下有 `.ai/CONTEXT.md` 术语表和架构文档，改该包代码前建议先阅读
-- **已放弃的包**：`heart-of-creation` 已被放弃，无需为其编写文档或进行修改

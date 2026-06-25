@@ -1,103 +1,122 @@
+/**
+ * Heart of Creation Plugin 入口
+ *
+ * 混合触发模型：
+ *   - setInterval 内部定时  → AutoJob（1 秒间隔触发评估）
+ *   - setInterval 轮询      → DOM 类功能（资源计时器、满意度悬浮窗等）
+ *
+ * 初始化流程：
+ *   1. 初始化游戏数据层（core/game-data）
+ *   2. 初始化设置面板 + 注册开关项
+ *   3. 从中央配置恢复各功能状态
+ *   4. 启动轮询循环
+ */
+import { init as initGameData } from './core/game-data.js';
+import { init as initSettings, registerToggle, getSetting, setSetting } from './features/plugin-settings.js';
 import * as autojob from './features/autojob.js';
-import { initUI } from './ui/floating-button.js';
+import * as resourceTimer from './features/resource-timer.js';
+import * as satisfactionTooltip from './features/satisfaction-tooltip.js';
+import * as autoGift from './features/auto-gift.js';
+import * as autoResearch from './features/auto-research.js';
+import * as autoPolicy from './features/auto-policy.js';
+import * as autoTrade from './features/auto-trade.js';
 
-const STORAGE_KEY = 'hoc-plugin-settings';
+const TICK_INTERVAL = 100; // 主循环间隔（ms）
 
-(async function () {
+async function main() {
   'use strict';
 
-  // ========== 1. 找到游戏模块并导入 ==========
-  function findGameModuleUrl() {
-    const script = document.querySelector('script[type="module"][src*="index-"]');
-    return script ? script.src : null;
-  }
+  // ========== 1. 初始化游戏数据层 ==========
+  const ok = await initGameData();
+  if (!ok) return;
 
-  // 等待页面加载完成
-  await new Promise(resolve => {
-    if (document.readyState === 'complete') return resolve();
-    window.addEventListener('load', resolve);
-  });
-
-  const moduleUrl = findGameModuleUrl();
-  if (!moduleUrl) {
-    console.error('[Plugin] 未找到游戏模块脚本');
-    return;
-  }
-  console.log('[Plugin] 发现模块:', moduleUrl);
-
-  const mod = await import(moduleUrl);
-
-  // ========== 2. 自动检测 Zustand store ==========
-  function findStore(mod) {
-    for (const [key, val] of Object.entries(mod)) {
-      if (
-        val &&
-        typeof val === 'function' &&
-        typeof val.getState === 'function' &&
-        typeof val.setState === 'function' &&
-        typeof val.subscribe === 'function'
-      ) {
-        console.log(`[Plugin] 找到 Zustand store，导出名: "${key}"`);
-        return val;
-      }
-    }
-    return null;
-  }
-
-  const store = findStore(mod);
-  if (!store) {
-    console.error('[Plugin] 未在模块导出中找到 Zustand store');
-    console.log('[Plugin] 可用导出:', Object.keys(mod));
-    return;
-  }
-
-  // ========== 3. 验证 store 是否包含游戏状态 ==========
-  const state = store.getState();
-  if (!state.buildings || state.idleWorkers === undefined) {
-    console.error('[Plugin] store 中没有游戏状态，可能找错了');
-    console.log('[Plugin] state keys:', Object.keys(state));
-    return;
-  }
-
-  console.log('[Plugin] 接入成功！');
-  console.log('  空闲工人:', state.idleWorkers);
-  console.log('  建筑数:', Object.keys(state.buildings).length);
-
-  // ========== 4. 初始化功能模块 ==========
-  autojob.init(store);
-
-  // ========== 5. 读取 localStorage 恢复设置 ==========
-  let savedSettings = {};
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (raw) savedSettings = JSON.parse(raw);
-  } catch (e) {
-    console.warn('[Plugin] 读取设置失败:', e);
-  }
-
-  function saveSettings(settings) {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(settings));
-    } catch (e) {
-      console.warn('[Plugin] 保存设置失败:', e);
-    }
-  }
-
-  // 恢复 AutoJob 状态
-  if (savedSettings.autojobEnabled) {
-    autojob.start();
-  }
-
-  // ========== 6. 初始化 UI ==========
-  initUI({
-    getAutojobStatus: () => autojob.isEnabled(),
-    onAutojobToggle: (enabled) => {
-      if (enabled) {
-        autojob.start();
-      } else {
-        autojob.stop();
-      }
-      saveSettings({ ...savedSettings, autojobEnabled: enabled });
+  // ========== 2. 注册开关项 ==========
+  registerToggle(
+    'autojob',
+    '智能调度工人',
+    () => autojob.isEnabled(),
+    (enabled) => {
+      setSetting('autojobEnabled', enabled);
+      enabled ? autojob.enable() : autojob.disable();
     },
-  });
-})();
+    '基于资源紧迫度自动分配工人到各工位'
+  );
+
+  registerToggle(
+    'autoGift',
+    '自动赠送礼物',
+    () => autoGift.isEnabled(),
+    (enabled) => {
+      setSetting('autoGiftEnabled', enabled);
+      enabled ? autoGift.enable() : autoGift.disable();
+    },
+    '每日自动给已发现势力赠送礼物，需金币充足且冷却已过'
+  );
+
+  registerToggle(
+    'autoResearch',
+    '自动科研',
+    () => autoResearch.isEnabled(),
+    (enabled) => {
+      setSetting('autoResearchEnabled', enabled);
+      enabled ? autoResearch.enable() : autoResearch.disable();
+    },
+    '每日自动开始研究下一项可研究的科技'
+  );
+
+  registerToggle(
+    'autoTrade',
+    '自动接受贸易',
+    () => autoTrade.isEnabled(),
+    (enabled) => {
+      setSetting('autoTradeEnabled', enabled);
+      enabled ? autoTrade.enable() : autoTrade.disable();
+    },
+    '每日自动接受所有势力的贸易申请'
+  );
+
+  registerToggle(
+    'autoPolicy',
+    '自动政策调研',
+    () => autoPolicy.isEnabled(),
+    (enabled) => {
+      setSetting('autoPolicyEnabled', enabled);
+      enabled ? autoPolicy.enable() : autoPolicy.disable();
+    },
+    '每日在冷却结束后自动调研新政策'
+  );
+
+  // ========== 3. 初始化设置面板 ==========
+  // 必须在 registerToggle 之后调用，确保面板包含所有已注册的开关项
+  initSettings();
+
+  // ========== 4. 恢复各功能状态 ==========
+  if (getSetting('autojobEnabled', false)) {
+    autojob.enable();
+  }
+  if (getSetting('autoGiftEnabled', false)) {
+    autoGift.enable();
+  }
+  if (getSetting('autoResearchEnabled', false)) {
+    autoResearch.enable();
+  }
+  if (getSetting('autoTradeEnabled', false)) {
+    autoTrade.enable();
+  }
+  if (getSetting('autoPolicyEnabled', false)) {
+    autoPolicy.enable();
+  }
+
+  // ========== 5. 初始化满意度悬浮窗增强 ==========
+  satisfactionTooltip.init();
+
+  // ========== 6. 启动主循环 ==========
+  setInterval(() => {
+    resourceTimer.tick();
+    satisfactionTooltip.tick();
+    // 预留：enemy-info tick
+    // 预留：其他轮询型功能
+  }, TICK_INTERVAL);
+}
+
+main();
